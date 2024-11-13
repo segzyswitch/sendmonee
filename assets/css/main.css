@@ -1,0 +1,9 @@
+/* Assign all colors */
+:root {
+  --thm-primary: #016D77;
+}
+
+/* Helpers */
+.bg-primary {
+  background-color: var(--thm-primary)!important;
+}
