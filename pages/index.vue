@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { routerKey } from 'vue-router';
+
 useHead({
   title: 'Sign in - SendMonee',
 })
@@ -30,7 +32,7 @@ useHead({
               </label>
               <a href="javascript:void(0)" class="btn p-0 text-primary my-auto ms-auto">Forgot password</a>
             </div>
-            <button class="btn w-100 bg-primary text-white">Sign in</button>
+            <RouterLink to="/dashboard" class="btn w-100 bg-primary text-white">Sign in</RouterLink>
           </form>
         </div>
       </div>
