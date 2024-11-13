@@ -1,9 +1,71 @@
 /* Assign all colors */
 :root {
   --thm-primary: #016D77;
+  --thm-success: #06A561;
+  --thm-success-light: #C4F8E2;
+  --thm-warning: #E4C31C;
+  --thm-warning-light: rgba(248, 233, 160, 0.50);
+}
+body {
+  font-family: 'Inter';
 }
 
 /* Helpers */
-.bg-primary {
+.bg-primary { background-color: var(--thm-primary)!important; }
+.bg-success { background-color: var(--thm-success); }
+.text-success { color: var(--thm-success); }
+.bg-success-light { background-color: var(--thm-success-light); }
+.bg-warning { background-color: var(--thm-warning); }
+.text-warning { color: var(--thm-warning); }
+.bg-warning-light { background-color: var(--thm-warning-light); }
+.text-primary { color: var(--thm-primary)!important; }
+.text-gochi-hand { font-family: 'Gochi Hand'; }
+.round-24 { border-radius: 24px; }
+.round-12 { border-radius: 12px; }
+.page-wrapper { border-radius: 40px 0 0 0; }
+.fw-semibold { font-weight: 600!important; }
+
+/* FORMS */
+.my-forms {
+  margin-bottom: 20px;
+}
+.my-forms label {
+  display: inline-block;
+  margin-bottom: 2px;
+}
+.my-forms input {
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.my-forms input:focus, .my-forms button:focus {
+  box-shadow: none;
+  /* border-color: var(--thm-primary)!important; */
+}
+.search-input { position: relative; }
+.search-input input {
+  padding-left: 42px;
+}
+.search-input .icon {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+.btn-sm {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.btn-default {
+  color: var(--thm-primary);
+  border: 1px solid var(--thm-primary)!important;
+}
+.btn-primary {
   background-color: var(--thm-primary)!important;
+  border-color: var(--thm-primary)!important;
 }
