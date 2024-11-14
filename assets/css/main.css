@@ -1,10 +1,12 @@
 /* Assign all colors */
 :root {
   --thm-primary: #016D77;
+  --thm-primary-light: #F3F7F7;
   --thm-success: #06A561;
   --thm-success-light: #C4F8E2;
   --thm-warning: #E4C31C;
   --thm-warning-light: rgba(248, 233, 160, 0.50);
+  --thm-danger: #D92D20;
 }
 body {
   font-family: 'Inter';
@@ -12,6 +14,7 @@ body {
 
 /* Helpers */
 .bg-primary { background-color: var(--thm-primary)!important; }
+.bg-primary-light { background-color: var(--thm-primary-light)!important; }
 .bg-success { background-color: var(--thm-success); }
 .text-success { color: var(--thm-success); }
 .bg-success-light { background-color: var(--thm-success-light); }
@@ -33,13 +36,13 @@ body {
   display: inline-block;
   margin-bottom: 2px;
 }
-.my-forms input {
+.my-forms input, .my-forms select {
   border-radius: 8px;
   padding: 10px 14px;
 }
-.my-forms input:focus, .my-forms button:focus {
-  box-shadow: none;
-  /* border-color: var(--thm-primary)!important; */
+.my-forms input:focus, .my-forms button:focus, .my-forms select:focus {
+  box-shadow: 0 0 0 3px var(--thm-primary-light);
+  border-color: var(--thm-primary)!important;
 }
 .search-input { position: relative; }
 .search-input input {
@@ -68,4 +71,8 @@ body {
 .btn-primary {
   background-color: var(--thm-primary)!important;
   border-color: var(--thm-primary)!important;
+}
+.btn-danger {
+  background-color: var(--thm-danger)!important;
+  border-color: var(--thm-danger)!important;
 }

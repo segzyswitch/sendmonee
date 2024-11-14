@@ -82,7 +82,7 @@ const chartOptions = reactive({
 
 
 <template>
-  <div class="bg-white h-100 page-wrapper px-4 py-5">
+  <div class="bg-white page-wrapper px-4 py-5">
     <div class="w-100 d-flex mb-5">
       <h4 class="fw-semibold my-auto">User Management</h4>
       <button class="btn btn-sm btn-primary my-auto ms-auto">
@@ -217,7 +217,7 @@ const chartOptions = reactive({
         </div>
       </div>
       <div class="w-100 px-3">
-        <table class="table" style="vertical-align:middle;">
+        <table class="table small" style="vertical-align:middle;">
           <thead>
             <tr>
               <th><input type="checkbox" style="scale:1.1"> <span class="ps-1">Name</span></th>
@@ -244,7 +244,7 @@ const chartOptions = reactive({
               <td>2024-01-01</td>
               <td>Active</td>
               <td>Nigeria</td>
-              <td><a href="javascript:void(0)" class="text-warning">View</a></td>
+              <td><router-link to="/users/101" class="text-warning">View</router-link></td>
             </tr>
             <tr>
               <td class="d-flex">
@@ -261,24 +261,24 @@ const chartOptions = reactive({
               <td>2024-01-01</td>
               <td>Active</td>
               <td>Nigeria</td>
-              <td><a href="javascript:void(0)" class="text-warning">View</a></td>
+              <td><router-link to="/users/101" class="text-warning">View</router-link></td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="w-100 table-pagination text-center">
-        <button class="btn p-1">
+        <button class="btn btn-sm p-1">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M9.3871 6.2097L9.29289 6.29289L4.29289 11.2929C3.93241 11.6534 3.90468 12.2206 4.2097 12.6129L4.29289 12.7071L9.29289 17.7071C9.68342 18.0976 10.3166 18.0976 10.7071 17.7071C11.0676 17.3466 11.0953 16.7794 10.7903 16.3871L10.7071 16.2929L7.414 12.999L18 13C18.5523 13 19 12.5523 19 12C19 11.4477 18.5523 11 18 11L7.416 10.999L10.7071 7.70711C11.0676 7.34662 11.0953 6.77939 10.7903 6.3871L10.7071 6.29289C10.3466 5.93241 9.77939 5.90468 9.3871 6.2097Z" fill="#7E84A3"/>
           </svg>
         </button>
-        <button class="btn p-1 px-2">1</button>
-        <button class="btn p-1 btn-primary px-2">2</button>
-        <button class="btn p-1 px-2">3</button>
-        <button class="btn p-1 px-2">4</button>
-        <span class="btn p-1 px-2">...</span>
-        <button class="btn p-1 px-2">24</button>
-        <button class="btn p-1">
+        <button class="btn btn-sm p-1 px-2">1</button>
+        <button class="btn btn-sm p-1 btn-primary px-2">2</button>
+        <button class="btn btn-sm p-1 px-2">3</button>
+        <button class="btn btn-sm p-1 px-2">4</button>
+        <span class="btn btn-sm p-1 px-2">...</span>
+        <button class="btn btn-sm p-1 px-2">24</button>
+        <button class="btn btn-sm p-1">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6129 6.2097C13.2206 5.90468 12.6534 5.93241 12.2929 6.29289L12.2097 6.3871C11.9047 6.77939 11.9324 7.34662 12.2929 7.70711L15.5852 11H5C4.44772 11 4 11.4477 4 12C4 12.5523 4.44772 13 5 13H15.5852L12.2929 16.2929L12.2097 16.3871C11.9047 16.7794 11.9324 17.3466 12.2929 17.7071C12.6834 18.0976 13.3166 18.0976 13.7071 17.7071L18.7071 12.7071L18.7903 12.6129C19.0953 12.2206 19.0676 11.6534 18.7071 11.2929L13.7071 6.29289L13.6129 6.2097Z" fill="#7E84A3"/>
           </svg>
