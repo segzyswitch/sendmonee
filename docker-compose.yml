@@ -1,0 +1,16 @@
+version: '3'
+services:
+  app:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: babytee/develop:sendmonee
+    container_name: frontend_sendmonee
+    restart: unless-stopped
+    volumes:
+      - ./SendMonee-Frontend-dev:/usr/src/app
+      - SendMonee-Frontend-dev_node_modules:/usr/src/app/node_modules
+    ports:
+      - "4000:80"
+volumes:
+  SendMonee-Frontend-dev_node_modules:
