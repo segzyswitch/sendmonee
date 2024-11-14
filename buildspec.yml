@@ -43,7 +43,7 @@ artifacts:
     - build/**/* # adjust the path to match your build output directory
     - imagedefinitions.json
   discard-paths: yes
-  base-directory: build # specify the base directory if your build files are in a folder
+  base-directory: frontend # specify the base directory if your build files are in a folder
 
 cache:
   paths:
