@@ -1,18 +1,17 @@
 version: '3'
 services:
   app:
-#    build:
-#      context: ./
-#      dockerfile: Dockerfile
-    image: afoxcute/prod:pharmacist
-    container_name: sendmonee
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: babytee/develop:sendmonee
+    container_name: frontend_sendmonee
     restart: unless-stopped
     volumes:
-      - ./SENDMONEE:/usr/src/app
-      - SendMonee_node_modules:/usr/src/app/node_modules
+      - ./SendMonee-Frontend-dev:/usr/src/app
+      - SendMonee-Frontend-dev_node_modules:/usr/src/app/node_modules
     ports:
-      - 7031:80
+      - "4000:80"
+s
 volumes:
- SendMonee_node_modules:
-
-
+  SendMonee-Frontend-dev_node_modules:

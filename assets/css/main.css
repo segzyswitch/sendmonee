@@ -1,10 +1,18 @@
 /* Assign all colors */
 :root {
   --thm-primary: #016D77;
+<<<<<<< HEAD
+=======
+  --thm-primary-light: #F3F7F7;
+>>>>>>> 74ab1abf4afd94e853bfa167f77bfbd085e669f7
   --thm-success: #06A561;
   --thm-success-light: #C4F8E2;
   --thm-warning: #E4C31C;
   --thm-warning-light: rgba(248, 233, 160, 0.50);
+<<<<<<< HEAD
+=======
+  --thm-danger: #D92D20;
+>>>>>>> 74ab1abf4afd94e853bfa167f77bfbd085e669f7
 }
 body {
   font-family: 'Inter';
@@ -12,6 +20,10 @@ body {
 
 /* Helpers */
 .bg-primary { background-color: var(--thm-primary)!important; }
+<<<<<<< HEAD
+=======
+.bg-primary-light { background-color: var(--thm-primary-light)!important; }
+>>>>>>> 74ab1abf4afd94e853bfa167f77bfbd085e669f7
 .bg-success { background-color: var(--thm-success); }
 .text-success { color: var(--thm-success); }
 .bg-success-light { background-color: var(--thm-success-light); }
@@ -33,6 +45,7 @@ body {
   display: inline-block;
   margin-bottom: 2px;
 }
+<<<<<<< HEAD
 .my-forms input {
   border-radius: 8px;
   padding: 10px 14px;
@@ -40,6 +53,15 @@ body {
 .my-forms input:focus, .my-forms button:focus {
   box-shadow: none;
   /* border-color: var(--thm-primary)!important; */
+=======
+.my-forms input, .my-forms select {
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.my-forms input:focus, .my-forms button:focus, .my-forms select:focus {
+  box-shadow: 0 0 0 3px var(--thm-primary-light);
+  border-color: var(--thm-primary)!important;
+>>>>>>> 74ab1abf4afd94e853bfa167f77bfbd085e669f7
 }
 .search-input { position: relative; }
 .search-input input {
@@ -68,4 +90,11 @@ body {
 .btn-primary {
   background-color: var(--thm-primary)!important;
   border-color: var(--thm-primary)!important;
+<<<<<<< HEAD
+=======
+}
+.btn-danger {
+  background-color: var(--thm-danger)!important;
+  border-color: var(--thm-danger)!important;
+>>>>>>> 74ab1abf4afd94e853bfa167f77bfbd085e669f7
 }
