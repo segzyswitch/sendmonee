@@ -12,6 +12,5 @@ services:
       - SendMonee-Frontend-dev_node_modules:/usr/src/app/node_modules
     ports:
       - "4000:80"
-s
 volumes:
   SendMonee-Frontend-dev_node_modules:
