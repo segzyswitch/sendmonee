@@ -9,7 +9,7 @@ useHead({
 
 
 <template>
-  <div class="bg-white h-100 page-wrapper px-4 py-5">
+  <div class="bg-white page-wrapper px-4 py-5">
     <div class="w-100 d-flex mb-5">
       <h2 class="fw-semibold my-auto">Welcome, Admin</h2>
       <div class="my-forms mb-0 ms-auto my-auto search-input">
@@ -20,145 +20,151 @@ useHead({
       </div>
     </div>
 
-    <div class="row mb-4">
-      <div class="col-4">
-        <div class="w-100 shadow-sm border round-12 p-3">
-          <small class="text-muted d-block mb-1">Total Users</small>
-          <h4 class="fw-semibold m-0">2,420</h4>
+    <section class="mb-5">
+      <div class="row mb-4">
+        <div class="col-4">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">Total Users</small>
+            <h4 class="fw-semibold m-0">2,420</h4>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">Active Users</small>
+            <h4 class="fw-semibold m-0">1,210</h4>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">New sign-ups</small>
+            <h4 class="fw-semibold m-0">316</h4>
+          </div>
         </div>
       </div>
-      <div class="col-4">
-        <div class="w-100 shadow-sm border round-12 p-3">
-          <small class="text-muted d-block mb-1">Active Users</small>
-          <h4 class="fw-semibold m-0">1,210</h4>
+      <div class="row">
+        <div class="col-4">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">Total Transactions</small>
+            <h4 class="fw-semibold m-0">20,420</h4>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">Pending Transactions</small>
+            <h4 class="fw-semibold m-0">50</h4>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">Total Revenue</small>
+            <h4 class="fw-semibold m-0">$100,000</h4>
+          </div>
         </div>
       </div>
-      <div class="col-4">
-        <div class="w-100 shadow-sm border round-12 p-3">
-          <small class="text-muted d-block mb-1">New sign-ups</small>
-          <h4 class="fw-semibold m-0">316</h4>
-        </div>
-      </div>
-    </div>
-    <div class="row mb-5">
-      <div class="col-4">
-        <div class="w-100 shadow-sm border round-12 p-3">
-          <small class="text-muted d-block mb-1">Total Transactions</small>
-          <h4 class="fw-semibold m-0">20,420</h4>
-        </div>
-      </div>
-      <div class="col-4">
-        <div class="w-100 shadow-sm border round-12 p-3">
-          <small class="text-muted d-block mb-1">Pending Transactions</small>
-          <h4 class="fw-semibold m-0">50</h4>
-        </div>
-      </div>
-      <div class="col-4">
-        <div class="w-100 shadow-sm border round-12 p-3">
-          <small class="text-muted d-block mb-1">Total Revenue</small>
-          <h4 class="fw-semibold m-0">$100,000</h4>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <div class="w-100 d-flex border-bottom py-2 mb-1">
-      <h6 class="my-auto fw-semibold">Recent transactions</h6>
-      <div class="ms-auto">
-        <button class="btn btn-sm btn-default me-3">Download</button>
-        <button class="btn btn-sm btn-primary">View all</button>
+    <section class="mb-4">
+      <div class="w-100 d-flex border-bottom py-2 mb-1">
+        <h6 class="my-auto fw-semibold">Recent transactions</h6>
+        <div class="ms-auto">
+          <button class="btn btn-sm btn-default me-3">Download</button>
+          <button class="btn btn-sm btn-primary">View all</button>
+        </div>
       </div>
-    </div>
-    <div class="w-100 border rounded-3 p-3 mb-4">
-      <table class="table">
-        <thead>
-          <tr>
-            <th><input type="checkbox" style="scale:1.1"> <span class="ps-1">Date</span></th>
-            <th>Buyer</th>
-            <th>Recipient</th>
-            <th>Amount</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">May 5, 4:20 PM</span></td>
-            <td>Olamilekan Daniel</td>
-            <td>Deji Smith</td>
-            <td>₦350.74</td>
-            <td><span class="bg-success-light text-success">Successful</span></td>
-            <td><a href="javascript:void(0)" class="text-warning">View</a></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">May 5, 4:20 PM</span></td>
-            <td>Olamilekan Daniel</td>
-            <td>Deji Smith</td>
-            <td>₦350.74</td>
-            <td><span class="bg-warning-light text-warning">pending</span></td>
-            <td><a href="javascript:void(0)" class="text-warning">View</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="w-100 border rounded-3 p-3">
+        <table class="table small">
+          <thead>
+            <tr>
+              <th><input type="checkbox" style="scale:1.1"> <span class="ps-1">Date</span></th>
+              <th>Buyer</th>
+              <th>Recipient</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">May 5, 4:20 PM</span></td>
+              <td>Olamilekan Daniel</td>
+              <td>Deji Smith</td>
+              <td>₦350.74</td>
+              <td><span class="bg-success-light text-success rounded px-1">Successful</span></td>
+              <td><a href="javascript:void(0)" class="text-warning">View</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">May 5, 4:20 PM</span></td>
+              <td>Olamilekan Daniel</td>
+              <td>Deji Smith</td>
+              <td>₦350.74</td>
+              <td><span class="bg-warning-light text-warning rounded px-1">pending</span></td>
+              <td><a href="javascript:void(0)" class="text-warning">View</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <div class="w-100 d-flex border-bottom py-2 mb-3">
-      <h6 class="my-auto fw-semibold">Recent activity</h6>
-      <div class="ms-auto">
-        <button class="btn btn-sm btn-default me-3">Download</button>
-        <button class="btn btn-sm btn-primary">View all</button>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-6">
-        <div class="w-100 activity-item px-5 d-flex">
-          <div class="img">
-            <img src="/img/dashboard/avatar-1.png" alt="avatar" />
-            <span class="indicator"></span>
-          </div>
-          <div class="w-100 ps-2">
-            <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-            <span>Logged in</span>
-          </div>
-        </div>
-        <div class="w-100 activity-item px-5 d-flex">
-          <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-          <div class="w-100 ps-2">
-            <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-            <span>Logged in</span>
-          </div>
-        </div>
-        <div class="w-100 activity-item px-5 d-flex">
-          <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-          <div class="w-100 ps-2">
-            <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-            <span>Logged in</span>
-          </div>
+    <section>
+      <div class="w-100 d-flex border-bottom py-2 mb-3">
+        <h6 class="my-auto fw-semibold">Recent activity</h6>
+        <div class="ms-auto">
+          <button class="btn btn-sm btn-default me-3">Download</button>
+          <button class="btn btn-sm btn-primary">View all</button>
         </div>
       </div>
-      <div class="col-6">
-        <div class="w-100 activity-item px-5 d-flex">
-          <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-          <div class="w-100 ps-2">
-            <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-            <span>Logged in</span>
+      <div class="row">
+        <div class="col-6">
+          <div class="w-100 activity-item px-5 d-flex">
+            <div class="img">
+              <img src="/img/dashboard/avatar-1.png" alt="avatar" />
+              <span class="indicator"></span>
+            </div>
+            <div class="w-100 ps-2">
+              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
+              <span>Logged in</span>
+            </div>
+          </div>
+          <div class="w-100 activity-item px-5 d-flex">
+            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
+            <div class="w-100 ps-2">
+              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
+              <span>Logged in</span>
+            </div>
+          </div>
+          <div class="w-100 activity-item px-5 d-flex">
+            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
+            <div class="w-100 ps-2">
+              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
+              <span>Logged in</span>
+            </div>
           </div>
         </div>
-        <div class="w-100 activity-item px-5 d-flex">
-          <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-          <div class="w-100 ps-2">
-            <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-            <span>Logged in</span>
+        <div class="col-6">
+          <div class="w-100 activity-item px-5 d-flex">
+            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
+            <div class="w-100 ps-2">
+              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
+              <span>Logged in</span>
+            </div>
           </div>
-        </div>
-        <div class="w-100 activity-item px-5 d-flex">
-          <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-          <div class="w-100 ps-2">
-            <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-            <span>Logged in</span>
+          <div class="w-100 activity-item px-5 d-flex">
+            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
+            <div class="w-100 ps-2">
+              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
+              <span>Logged in</span>
+            </div>
+          </div>
+          <div class="w-100 activity-item px-5 d-flex">
+            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
+            <div class="w-100 ps-2">
+              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
+              <span>Logged in</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
