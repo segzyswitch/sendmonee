@@ -9,8 +9,8 @@ useHead({
 
 
 <template>
-  <div class="bg-white page-wrapper px-4 py-5">
-    <div class="w-100 d-flex mb-5">
+  <div class="bg-white page-wrapper px-4 py-5 mt-3">
+    <section class="w-100 d-flex mb-5">
       <h2 class="fw-semibold my-auto">Welcome, Admin</h2>
       <div class="my-forms mb-0 ms-auto my-auto search-input">
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -18,7 +18,7 @@ useHead({
         </svg>
         <input type="search" class="form-control" placeholder="Search">
       </div>
-    </div>
+    </section>
 
     <section class="mb-5">
       <div class="row mb-4">

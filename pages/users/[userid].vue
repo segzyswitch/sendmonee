@@ -129,7 +129,7 @@ const formdata = ref({
             </li>
           </ul>
         </div>
-        <button class="btn btn-sm border me-2">Suspend user</button>
+        <button class="btn btn-sm border me-2" data-bs-target="#suspendUserModal" data-bs-toggle="modal">Suspend user</button>
         <button class="btn btn-sm btn-primary" data-bs-target="#deleteUserModal" data-bs-toggle="modal">Delete user</button>
       </div>
     </header>
@@ -416,7 +416,18 @@ const formdata = ref({
                 <td>$30,000</td>
                 <td>Jan 13, 2022</td>
                 <td>Active</td>
-                <td><a href="javascript:void(0)" class="text-warning">Manage</a></td>
+                <td><a href="#listedWalletsModal" data-bs-toggle="modal" class="text-warning">Manage</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <input type="checkbox" style="scale:1.1">
+                  <span class="ps-2"><img src="/img/flags/US.png" width="30" /> USD</span>
+                </td>
+                <td>$1.35</td>
+                <td>$30,000</td>
+                <td>Jan 13, 2022</td>
+                <td>Active</td>
+                <td><a href="#listedWalletsModal" data-bs-toggle="modal" class="text-warning">Manage</a></td>
               </tr>
             </tbody>
           </table>
@@ -448,14 +459,14 @@ const formdata = ref({
     </section>
 
 
-    <!-- Reset Modal -->
+    <!-- Update Modal -->
     <div class="modal fade" id="userUpdateModal" tabindex="-1" aria-labelledby="userUpdateModalLabel" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header border-0">
             <div class="w-100 text-center">
               <h1 class="modal-title fs-5" id="userUpdateModalLabel">Edit user profile</h1>
-              <small class="text-muted">Edit user profile, </small>
+              <small class="text-muted">Edit user profile</small>
             </div>
             <button type="button" class="btn-close mb-auto" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
@@ -514,7 +525,7 @@ const formdata = ref({
       </div>
     </div>
     
-    <!-- Reset Modal -->
+    <!-- Delete Modal -->
     <div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content w-75 mx-auto">
@@ -540,7 +551,41 @@ const formdata = ref({
                 <button type="button" class="btn border w-100" data-bs-dismiss="modal">Close</button>
               </div>
               <div class="col-6">
-                <button type="button" class="btn btn-danger w-100">Save</button>
+                <button type="button" class="btn btn-danger w-100">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Suspend Modal -->
+    <div class="modal fade" id="suspendUserModal" tabindex="-1" aria-labelledby="suspendUserModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content w-75 mx-auto">
+          <div class="modal-header border-0 position-relative">
+            <div class="w-100 text-center">
+              <svg class="mb-3" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="48" height="48" rx="24" fill="#FEFAE2"/>
+                <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FEFAE2" stroke-width="8"/>
+                <path d="M28 18C22.49 18 18 22.49 18 28C18 33.51 22.49 38 28 38C33.51 38 38 33.51 38 28C38 22.49 33.51 18 28 18ZM27.25 24C27.25 23.59 27.59 23.25 28 23.25C28.41 23.25 28.75 23.59 28.75 24V29C28.75 29.41 28.41 29.75 28 29.75C27.59 29.75 27.25 29.41 27.25 29V24ZM28.92 32.38C28.87 32.51 28.8 32.61 28.71 32.71C28.61 32.8 28.5 32.87 28.38 32.92C28.26 32.97 28.13 33 28 33C27.87 33 27.74 32.97 27.62 32.92C27.5 32.87 27.39 32.8 27.29 32.71C27.2 32.61 27.13 32.51 27.08 32.38C27.03 32.26 27 32.13 27 32C27 31.87 27.03 31.74 27.08 31.62C27.13 31.5 27.2 31.39 27.29 31.29C27.39 31.2 27.5 31.13 27.62 31.08C27.86 30.98 28.14 30.98 28.38 31.08C28.5 31.13 28.61 31.2 28.71 31.29C28.8 31.39 28.87 31.5 28.92 31.62C28.97 31.74 29 31.87 29 32C29 32.13 28.97 32.26 28.92 32.38Z" fill="#FED402"/>
+              </svg>
+              <h6 class="modal-title fw-semibold" id="suspendUserModalLabel">Deactivate User account</h6>
+              <small class="text-muted">Are you sure you want to suspend this user? This action cannot be undone.</small>
+            </div>
+            <button type="button"
+              class="btn-close position-absolute"
+              data-bs-dismiss="modal" aria-label="Close"
+              style="top:20px;right:20px">
+            </button>
+          </div>
+          <div class="modal-footer d-block px-2 border-0">
+            <div class="row mb-2">
+              <div class="col-6">
+                <button type="button" class="btn border w-100" data-bs-dismiss="modal">Close</button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn btn-primary w-100">Deactivate</button>
               </div>
             </div>
           </div>
@@ -736,12 +781,184 @@ const formdata = ref({
         </div>
       </div>
     </div>
+    
+    <!-- Listed Wallets Modal -->
+    <div class="modal fade" id="listedWalletsModal" tabindex="-1" aria-labelledby="listedWalletsModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content m-auto">
+          <div class="modal-header border-0">
+            <div class="w-100 text-center">
+              <h1 class="modal-title fs-5" id="listedWalletsModalLabel">Listed Wallet</h1>
+              <small class="text-muted">Manage user listed wallet</small>
+            </div>
+            <button type="button" class="btn-close mb-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4">
+            <div class="my-forms">
+              <label>Amount</label>
+              <div class="wallet-input">
+                <label class="currency">₦</label>
+                <button class="form-control border-primary">1,000,000.00</button>
+                <label class="currency-name">
+                  <img src="/img/flags/NG.png" class="my-auto" width="18" />
+                  <span class="ps-1 my-auto">NGN</span>
+                </label>
+              </div>
+            </div>
+            <div class="my-forms">
+              <label>Exchange rate</label>
+              <div class="wallet-input">
+                <label class="currency">$</label>
+                <button class="form-control border-primary">1,000,000.00</button>
+                <label class="currency-name">
+                  <img src="/img/flags/CA.png" class="my-auto" width="18" />
+                  <span class="ps-1 my-auto">CAD</span>
+                </label>
+              </div>
+            </div>
+            <div class="my-forms">
+              <label>Minimum amount</label>
+              <div class="wallet-input">
+                <label class="currency">£</label>
+                <button class="form-control border-primary">1,000,000.00</button>
+                <label class="currency-name">
+                  <img src="/img/flags/GB.png" class="my-auto" width="18" />
+                  <span class="ps-1 my-auto">GBP</span>
+                </label>
+              </div>
+            </div>
+            <div class="my-forms">
+              <label>Payment method</label>
+              <button class="form-control border-primary">Bank Transfer</button>
+            </div>
+            <div class="my-forms m-0">
+              <label>Status</label>
+              <button class="form-control border-primary">Active</button>
+            </div>
+          </div>
+          <div class="modal-footer d-block px-2 border-0">
+            <div class="row mb-3">
+              <div class="col-6">
+                <button type="button" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#editListedWalletModal" class="btn border w-100">Edit wallet</button>
+              </div>
+              <div class="col-6">
+                <button type="button" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#deleteWalletModal" class="btn btn-primary w-100">Delete wallet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Edit Listed Wallets Modal -->
+    <div class="modal fade" id="editListedWalletModal" tabindex="-1" aria-labelledby="editListedWalletModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content m-auto">
+          <div class="modal-header border-0">
+            <div class="w-100 text-center">
+              <h1 class="modal-title fs-5" id="editListedWalletModalLabel">Edit Listed Wallet</h1>
+              <small class="text-muted">Manage user listed wallet</small>
+            </div>
+            <button type="button" class="btn-close mb-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4">
+            <div class="my-forms">
+              <label>Amount</label>
+              <div class="wallet-input">
+                <label for="ngn-wallet" class="currency">₦</label>
+                <input type="text" id="ngn-wallet" class="form-control" value="1,000,000.00" required />
+                <label for="ngn-wallet" class="currency-name">
+                  <img src="/img/flags/NG.png" class="my-auto" width="18" />
+                  <span class="ps-1 my-auto">NGN</span>
+                </label>
+              </div>
+            </div>
+            <div class="my-forms">
+              <label>Exchange rate</label>
+              <div class="wallet-input">
+                <label for="cad-wallet" class="currency">$</label>
+                <input type="text" id="cad-wallet" class="form-control" value="1,000,000.00" required />
+                <label for="cad-wallet" class="currency-name">
+                  <img src="/img/flags/CA.png" class="my-auto" width="18" />
+                  <span class="ps-1 my-auto">CAD</span>
+                </label>
+              </div>
+            </div>
+            <div class="my-forms">
+              <label>Minimum amount</label>
+              <div class="wallet-input">
+                <label class="currency">£</label>
+                <input type="text" class="form-control" value="1,000,000.00" required />
+                <label class="currency-name">
+                  <img src="/img/flags/GB.png" class="my-auto" width="18" />
+                  <span class="ps-1 my-auto">GBP</span>
+                </label>
+              </div>
+            </div>
+            <div class="my-forms">
+              <label>Payment method</label>
+              <input type="text" value="Bank Transfer" class="form-control" required />
+            </div>
+            <div class="my-forms m-0">
+              <label>Status</label>
+              <select class="form-control">
+                <option>Active</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer d-block px-2 border-0">
+            <div class="row mb-3">
+              <div class="col-6">
+                <button type="button" class="btn border w-100" data-bs-dismiss="modal">Cancel</button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn btn-primary w-100">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Delete wallet Modal -->
+    <div class="modal fade" id="deleteWalletModal" tabindex="-1" aria-labelledby="deleteWalletModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content w-75 mx-auto">
+          <div class="modal-header border-0 position-relative">
+            <div class="w-100 text-center">
+              <svg class="mb-3" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="48" height="48" rx="24" fill="#FEE4E2"/>
+                <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FEF3F2" stroke-width="8"/>
+                <path d="M32 22V21.2C32 20.0799 32 19.5198 31.782 19.092C31.5903 18.7157 31.2843 18.4097 30.908 18.218C30.4802 18 29.9201 18 28.8 18H27.2C26.0799 18 25.5198 18 25.092 18.218C24.7157 18.4097 24.4097 18.7157 24.218 19.092C24 19.5198 24 20.0799 24 21.2V22M26 27.5V32.5M30 27.5V32.5M19 22H37M35 22V33.2C35 34.8802 35 35.7202 34.673 36.362C34.3854 36.9265 33.9265 37.3854 33.362 37.673C32.7202 38 31.8802 38 30.2 38H25.8C24.1198 38 23.2798 38 22.638 37.673C22.0735 37.3854 21.6146 36.9265 21.327 36.362C21 35.7202 21 34.8802 21 33.2V22" stroke="#D92D20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h6 class="modal-title fw-semibold" id="deleteWalletModalLabel">Delete user wallet</h6>
+              <small class="text-muted">Are you sure you want to delete this user’s wallet? This action cannot be undone.</small>
+            </div>
+            <button type="button"
+              class="btn-close position-absolute"
+              data-bs-dismiss="modal" aria-label="Close"
+              style="top:20px;right:20px">
+            </button>
+          </div>
+          <div class="modal-footer d-block px-2 border-0">
+            <div class="row mb-2">
+              <div class="col-6">
+                <button type="button" class="btn border w-100" data-bs-dismiss="modal">Close</button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn btn-danger w-100">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .page-wrapper {
-  margin-top: 50px;
+  margin-top: 66px;
   border-radius: 0;
 }
 header .img {
