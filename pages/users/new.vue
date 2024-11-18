@@ -42,12 +42,12 @@ const triggerFileInput = () => {
 
 <template>
   <div class="page-wrapper bg-light p-4 pt-0 pb-5">
-    <header class="w-100pb-3 mb-4 sticky-top border-bottom bg-light pt-4">
+    <header class="w-100 pb-3 mb-4 sticky-top border-bottom bg-light pt-4">
       <h4 class="fw-semibold mb-4">Add User</h4>
       <div class="w-100 d-flex">
         <div class="my-auto">
           <h6 class="mb-1 fw-semibold" v-if="formstep=='personal'">Personal info</h6>
-          <h6 class="mb-1 fw-semibold" v-esle>Upload identification</h6>
+          <h6 class="mb-1 fw-semibold" v-else>Upload identification</h6>
           <small class="text-muted" v-if="formstep=='personal'">Update personal details here.</small>
         </div>
         <div class="ms-auto">

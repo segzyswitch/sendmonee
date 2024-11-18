@@ -217,7 +217,7 @@ const chartOptions = reactive({
         </div>
       </div>
       <div class="w-100 px-3">
-        <table class="table small" style="vertical-align:middle;">
+        <table class="table small">
           <thead>
             <tr>
               <th><input type="checkbox" style="scale:1.1"> <span class="ps-1">Name</span></th>

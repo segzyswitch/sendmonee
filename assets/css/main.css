@@ -96,3 +96,7 @@ body {
   background-color: var(--thm-danger)!important;
   border-color: var(--thm-danger)!important;
 }
+
+
+/* Tables */
+.table { vertical-align:middle; }
