@@ -43,18 +43,13 @@ useHead({
           <small class="text-muted">Update your photo and personal details here.</small>
         </div>
         <div class="ms-auto my-auto">
-          <button class="btn btn-sm btn-default me-3">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M6.66797 14.1667L10.0013 17.5M10.0013 17.5L13.3346 14.1667M10.0013 17.5V10M16.668 13.9524C17.6859 13.1117 18.3346 11.8399 18.3346 10.4167C18.3346 7.88536 16.2826 5.83333 13.7513 5.83333C13.5692 5.83333 13.3989 5.73833 13.3064 5.58145C12.2197 3.73736 10.2133 2.5 7.91797 2.5C4.46619 2.5 1.66797 5.29822 1.66797 8.75C1.66797 10.4718 2.36417 12.0309 3.49043 13.1613" stroke="#344054" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          <button class="btn p-2">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.0013 10.834C10.4615 10.834 10.8346 10.4609 10.8346 10.0007C10.8346 9.54041 10.4615 9.16732 10.0013 9.16732C9.54106 9.16732 9.16797 9.54041 9.16797 10.0007C9.16797 10.4609 9.54106 10.834 10.0013 10.834Z" stroke="#98A2B3" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.0013 5.00065C10.4615 5.00065 10.8346 4.62755 10.8346 4.16732C10.8346 3.70708 10.4615 3.33398 10.0013 3.33398C9.54106 3.33398 9.16797 3.70708 9.16797 4.16732C9.16797 4.62755 9.54106 5.00065 10.0013 5.00065Z" stroke="#98A2B3" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.0013 16.6673C10.4615 16.6673 10.8346 16.2942 10.8346 15.834C10.8346 15.3737 10.4615 15.0007 10.0013 15.0007C9.54106 15.0007 9.16797 15.3737 9.16797 15.834C9.16797 16.2942 9.54106 16.6673 10.0013 16.6673Z" stroke="#98A2B3" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="ps-1">Download CSV</span>
           </button>
-          <RouterLink to="/marketplace/new" class="btn btn-sm btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M10.0013 4.16699V15.8337M4.16797 10.0003H15.8346" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="ps-1">Add</span>
-          </RouterLink>
         </div>
       </div>
     </section>
