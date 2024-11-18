@@ -2,6 +2,9 @@
 export default defineNuxtConfig({
   ssr: false,
   compatibilityDate: '2024-04-03',
+  devServer: {
+    port: 4000,
+  },
   devtools: { enabled: true },
   css: [
     'bootstrap/dist/css/bootstrap.min.css',

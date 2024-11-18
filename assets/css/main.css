@@ -1,5 +1,6 @@
 /* Assign all colors */
 :root {
+  --thm-light: #F9FAFB;
   --thm-primary: #016D77;
   --thm-primary-light: #F3F7F7;
   --thm-success: #06A561;
@@ -13,6 +14,7 @@ body {
 }
 
 /* Helpers */
+.bg-light { background-color: var(--thm-light)!important; }
 .bg-primary { background-color: var(--thm-primary)!important; }
 .bg-primary-light { background-color: var(--thm-primary-light)!important; }
 .bg-success { background-color: var(--thm-success); }
@@ -22,11 +24,13 @@ body {
 .text-warning { color: var(--thm-warning); }
 .bg-warning-light { background-color: var(--thm-warning-light); }
 .text-primary { color: var(--thm-primary)!important; }
+.border-primary { border-color: var(--thm-primary)!important; }
 .text-gochi-hand { font-family: 'Gochi Hand'; }
 .round-24 { border-radius: 24px; }
 .round-12 { border-radius: 12px; }
 .page-wrapper { border-radius: 40px 0 0 0; }
 .fw-semibold { font-weight: 600!important; }
+
 
 /* FORMS */
 .my-forms {
@@ -36,23 +40,38 @@ body {
   display: inline-block;
   margin-bottom: 2px;
 }
-.my-forms input, .my-forms select {
+.my-forms .form-control {
   border-radius: 8px;
   padding: 10px 14px;
+  text-align: left;
 }
 .my-forms input:focus, .my-forms button:focus, .my-forms select:focus {
   box-shadow: 0 0 0 3px var(--thm-primary-light);
   border-color: var(--thm-primary)!important;
 }
 .search-input { position: relative; }
-.search-input input {
-  padding-left: 42px;
+.search-input .form-control {
+  padding-left: 42px!important;
 }
 .search-input .icon {
   position: absolute;
   left: 14px;
   top: 12px;
 }
+.wallet-input { position: relative; }
+.wallet-input .form-control { padding-left: 30px; }
+.wallet-input .currency {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+}
+.wallet-input .currency-name {
+  position: absolute;
+  right: 12px;
+  top: 11px;
+  display: flex;
+}
+
 
 /* Buttons */
 .btn {
@@ -67,6 +86,7 @@ body {
 .btn-default {
   color: var(--thm-primary);
   border: 1px solid var(--thm-primary)!important;
+  background-color: #FFF;
 }
 .btn-primary {
   background-color: var(--thm-primary)!important;
