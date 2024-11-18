@@ -9,7 +9,7 @@ useHead({
 
 <template>
   <div class="bg-white page-wrapper px-4 py-5 mt-3">
-    <div class="w-100 d-flex mb-5">
+    <div class="w-100 d-flex mb-4">
       <h4 class="fw-semibold my-auto">Settings</h4>
       <div class="ms-auto my-forms mb-0 my-auto search-input">
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -18,12 +18,29 @@ useHead({
         <input type="search" class="form-control" placeholder="Search">
       </div>
     </div>
+    
+    <nav class="w-100 d-flex mb-4 settings-tab">
+      <ul class="nav nav-pills">
+        <li class="nav-item">
+          <a href="#" data-bs-toggle="tab" class="nav-link active">My details</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" data-bs-toggle="tab" class="nav-link">Password</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" data-bs-toggle="tab" class="nav-link">Team</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" data-bs-toggle="tab" class="nav-link">Permissiona</a>
+        </li>
+      </ul>
+    </nav>
 
     <section class="mb-4">
       <div class="w-100 d-flex mb-3">
         <div>
-          <h6 class="my-auto fw-semibold">Wallet history</h6>
-          <small class="text-muted">View wallets listed on the marketplace.</small>
+          <h6 class="my-auto fw-semibold">Profile</h6>
+          <small class="text-muted">Update your photo and personal details here.</small>
         </div>
         <div class="ms-auto my-auto">
           <button class="btn btn-sm btn-default me-3">
@@ -46,16 +63,11 @@ useHead({
 </template>
 
 <style scoped>
-.mp-pills {
-  border: 1px solid #D0D5DD;
-  border-radius: 8px;
-  overflow: auto;
+.settings-tab .nav-link {
+  color: #667085;
 }
-.mp-pills .nav-link {
-  background-color: #FFF;
-  color: #344054;
-  border-radius: 0;
+.settings-tab .nav-link.active {
+  color: #FFF;
+  background-color: var(--thm-primary);
 }
-.mp-pills .nav-item:not(:last-child) .nav-link { border-right:1px solid #D0D5DD!important; }
-.mp-pills .nav-link.active {background-color: var(--thm-light);}
 </style>
