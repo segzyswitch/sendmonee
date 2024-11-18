@@ -13,7 +13,7 @@ useHead({
       <h4 class="fw-semibold my-auto">Marketplace (P2P)</h4>
     </div>
 
-    <section class="w-100 mb-4">
+    <section class="w-100 mb-5">
       <div class="row">
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
@@ -37,7 +37,7 @@ useHead({
     </section>
 
     <section class="mb-4">
-      <div class="w-100 d-flex border-bottom py-2 mb-1">
+      <div class="w-100 d-flex mb-3">
         <div>
           <h6 class="my-auto fw-semibold">Wallet history</h6>
           <small class="text-muted">View wallets listed on the marketplace.</small>
@@ -57,6 +57,17 @@ useHead({
           </button>
         </div>
       </div>
+      <ul class="nav nav-pills mp-pills mb-3">
+        <li class="nav-item">
+          <a href="#" class="nav-link active">All trades</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Active</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Inactive</a>
+        </li>
+      </ul>
       <div class="w-100 border rounded-3 p-3">
         <table class="table small">
           <thead>
@@ -127,5 +138,9 @@ useHead({
 </template>
 
 <style scoped>
-
+.mp-pills .nav-link {
+  background-color: #FFF;
+  color: #344054;
+}
+.mp-pills .nav-link.active {background-color: var(--thm-light);}
 </style>
