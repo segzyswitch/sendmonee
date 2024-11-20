@@ -39,3 +39,18 @@ artifacts:
 cache:
   paths:
     - 'node_modules/**/*'
+
+containerDefinitions:
+  - name: Frontend-container
+    image: $REPOSITORY_URI:$IMAGE_TAG
+    essential: true
+    healthCheck:
+      command:
+        - "CMD"
+        - "curl"
+        - "-f"
+        - "http://localhost/health"
+      interval: 30
+      retries: 3
+      startPeriod: 0
+      timeout: 5
