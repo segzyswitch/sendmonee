@@ -13,15 +13,15 @@ phases:
       - echo "Logging in to Amazon ECR"
       - aws ecr get-login-password --region eu-west-2 | docker login --username AWS --password-stdin 381492124663.dkr.ecr.eu-west-2.amazonaws.com
       - echo "Setting repository and image tag"
-      - REPOSITORY_URI=381492124663.dkr.ecr.eu-west-2.amazonaws.com/dev-sendmonee-frontend
-      - IMAGE_TAG=build-$(echo $CODEBUILD_BUILD_ID | awk -F":" '{print $2}')
+      - export REPOSITORY_URI=381492124663.dkr.ecr.eu-west-2.amazonaws.com/dev-sendmonee-frontend
+      - export IMAGE_TAG=build-$(echo $CODEBUILD_BUILD_ID | awk -F":" '{print $2}')
 
   build:
     commands:
       - echo "Building the application"
       - npm run build
       - echo "Building and tagging Docker image"
-      - docker build -t $REPOSITORY_URI:$IMAGE_TAG .
+      - docker build --cache-from=$REPOSITORY_URI:latest -t $REPOSITORY_URI:$IMAGE_TAG .
       - docker tag $REPOSITORY_URI:$IMAGE_TAG $REPOSITORY_URI:latest
 
   post_build:
