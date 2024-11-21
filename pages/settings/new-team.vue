@@ -71,23 +71,21 @@ function changeStep(step: string) {
           <input type="tel" class="form-control" placeholder="+1 (555) 000-0000" required />
         </div>
       </div>
-      <div class="row my-forms">
-        <div class="col-3 my-auto">
-          <label>Date of Birth</label>
-        </div>
-        <div class="col-6">
-          <input type="date" class="form-control" placeholder="2/08/1994" required />
-        </div>
-      </div>
-      <div class="row my-forms">
-        <div class="col-3 my-auto">
-          <label>Gender</label>
-        </div>
-        <div class="col-6">
-          <select class="form-control" placeholder="2/08/1994" required>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
+      <div class="my-forms pb-3 border-bottom">
+        <div class="row">
+          <div class="col-3">
+            <label>Your photo</label>
+            <small class="text-muted">This will be displayed on your profile.</small>
+          </div>
+          <div class="col-6">
+            <div class="w-100 d-flex">
+              <img src="/img/dashboard/avatar-0.png" width="64" />
+              <div class="w-100 text-end">
+                <button class="btn btn-sm p-0 text-dark me-2">Delete</button>
+                <button class="btn btn-sm p-0 text-warning">Update</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       
@@ -145,8 +143,6 @@ function changeStep(step: string) {
       </div>
     </form>
     <form class="w-100" v-if="formstep=='password'">
-      <h6 class="fw-semibold">Password</h6>
-      <small class="text-muted d-block mb-3 border-bottom pb-3">Please enter your current password to change your password.</small>
       <div class="row my-forms">
         <div class="col-3">
           <label>Password</label>
@@ -162,6 +158,12 @@ function changeStep(step: string) {
         </div>
         <div class="col-6">
           <input type="password" class="form-control" placeholder="••••••••" required />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-6 mx-auto text-end">
+          <button type="button" class="btn btn-sm bg-white border me-3">Cancel</button>
+          <button class="btn btn-sm btn-primary">Save password</button>
         </div>
       </div>
 

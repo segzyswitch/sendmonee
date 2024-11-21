@@ -30,7 +30,7 @@ useHead({
         </div>
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
-            <small class="text-muted d-block mb-1">Active Users</small>
+            <small class="text-muted d-block mb-1">Active Userss</small>
             <h4 class="fw-semibold m-0">1,210</h4>
           </div>
         </div>
