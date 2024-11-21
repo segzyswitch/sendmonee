@@ -8,6 +8,8 @@
   --thm-warning: #E4C31C;
   --thm-warning-light: rgba(248, 233, 160, 0.50);
   --thm-danger: #D92D20;
+  --thm-info-light: #EFF8FF;
+  --thm-info: #175CD3;
 }
 body {
   font-family: 'Inter';
@@ -23,6 +25,8 @@ body {
 .bg-warning { background-color: var(--thm-warning); }
 .text-warning { color: var(--thm-warning); }
 .bg-warning-light { background-color: var(--thm-warning-light); }
+.bg-info { background-color: var(--thm-info-light)!important; }
+.text-info { color: var(--thm-info)!important; }
 .text-primary { color: var(--thm-primary)!important; }
 .border-primary { border-color: var(--thm-primary)!important; }
 .text-gochi-hand { font-family: 'Gochi Hand'; }
