@@ -189,7 +189,7 @@ useHead({
             <small class="text-muted">Manage your team members and their account permissions here.</small>
           </div>
           <div class="ms-auto">
-            <RouterLink to="/settings/new-team" class="btn btn-sm btn-primary d-flex">
+            <RouterLink to="/settings/team/new" class="btn btn-sm btn-primary d-flex">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M9.99935 4.16602V15.8327M4.16602 9.99935H15.8327" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
