@@ -74,8 +74,8 @@ function changeStep(step: string) {
       <div class="my-forms pb-3 border-bottom">
         <div class="row">
           <div class="col-3">
-            <label>Your photo</label>
-            <small class="text-muted">This will be displayed on your profile.</small>
+            <label class="d-block">Photo</label>
+            <small class="text-muted">This will be displayed on user profile.</small>
           </div>
           <div class="col-6">
             <div class="w-100 d-flex">
@@ -91,54 +91,66 @@ function changeStep(step: string) {
       
       <div class="w-100 d-flex py-4">
         <div class="my-auto">
-          <h6 class="mb-1 fw-semibold">Address info</h6>
-          <small class="text-muted">Update address details here.</small>
-        </div>
-      </div>
-      <div class="row my-forms">
-        <div class="col-3 my-auto">
-          <label>Country</label>
-        </div>
-        <div class="col-6">
-          <select class="form-control" placeholder="2/08/1994" required>
-            <option value="male">United States</option>
-          </select>
-        </div>
-      </div>
-      <div class="row my-forms">
-        <div class="col-3 my-auto">
-          <label>State</label>
-        </div>
-        <div class="col-6">
-          <select class="form-control" placeholder="2/08/1994" required>
-            <option value="male">Florida</option>
-          </select>
-        </div>
-      </div>
-      <div class="row my-forms">
-        <div class="col-3 my-auto">
-          <label>City</label>
-        </div>
-        <div class="col-6">
-          <select class="form-control" placeholder="2/08/1994" required>
-            <option value="male">Texas</option>
-          </select>
-        </div>
-      </div>
-      <div class="row my-forms">
-        <div class="col-3 my-auto">
-          <label>Zipcode/Postcode</label>
-        </div>
-        <div class="col-6">
-          <input type="text" class="form-control" required />
+          <h6 class="mb-1 fw-semibold">Role info</h6>
+          <small class="text-muted">Update user roles and permissions here.</small>
         </div>
       </div>
       <div class="row my-forms">
         <div class="col-3">
-          <label>Address</label>
+          <label>Role</label>
         </div>
         <div class="col-6">
-          <textarea class="form-control" required></textarea>
+          <div class="w-100 mb-3">
+            <select class="form-control" required>
+              <option value="male">Customer Success</option>
+            </select>
+          </div>
+          <div class="w-100">
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">User Support</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Transaction Support</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Wallet Support</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Dispute Resolution</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Communication</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">User Management</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Transaction Management</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Wallet Management</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Dispute Resolution</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">Financial Management</small>
+            </label>
+            <label class="d-flex mb-2">
+              <input type="checkbox" />
+              <small class="ps-2">System Settings</small>
+            </label>
+          </div>
         </div>
       </div>
     </form>
@@ -169,7 +181,7 @@ function changeStep(step: string) {
 
       <footer class="fixed-bottom p-4 text-end" style="right:0;left:auto;">
         <button class="btn btn-sm bg-white border me-3" @click="changeStep('personal')">Cancel</button>
-        <button class="btn btn-sm btn-primary">Create user</button>
+        <a href="#newTeamModal" data-bs-toggle="modal" class="btn btn-sm btn-primary">Create user</a>
       </footer>
     </form>
 
@@ -207,8 +219,14 @@ function changeStep(step: string) {
               style="top:20px;right:20px">
             </button>
           </div>
-          <div class="modal-body py-0">
-
+          <div class="modal-body pb-2 pt-0">
+            <div class="w-100 px-2 d-flex">
+              <img src="/public/img/dashboard/avatar-0.png" class="my-auto" width="40" />
+              <div class="w-100 ps-3 ">
+                <span class="d-block fw-semibold">James Isaac</span>
+                <small class="text-muted">Isaacjames@gmail.com</small>
+              </div>
+            </div>
           </div>
           <div class="modal-footer d-block px-2 border-0">
             <div class="row mb-2">
