@@ -10,9 +10,9 @@ useHead({
 <template>
   <div>
     <div class="row login-row">
-      <div class="col-6 p-0">
-        <div class="col-6 px-0 mx-auto pt-5">
-          <p class="text-center mb-5"><img src="/favicon.png" width="93" alt="SendMonee"></p>
+      <div class="col-6 p-0 my-auto">
+        <div class="col-6 col-md-9 col-lg-6 px-0 mx-auto">
+          <p class="text-center mb-4"><img src="/favicon.png" width="85" alt="SendMonee"></p>
           <h2>Log in</h2>
           <p class="d-block text-muted">Welcome back! Please enter your details.</p>
 
@@ -37,10 +37,14 @@ useHead({
         </div>
       </div>
       <div class="col-6">
-        <div class="w-100 bg-primary login-banner h-100 d-flex p-4 text-center">
-          <h1 class="mb-4 text-white text-gochi-hand">Send and Receive<br /> money Globally</h1>
+        <div class="w-100 bg-primary login-banner h-100 d-flex">
+          <img src="/img/login/login-banner.png"
+            class="big-vector mt-auto mx-auto"
+            alt="Vector"
+          />
+          <!-- <h1 class="mb-4 text-white text-gochi-hand">Send and Receive<br /> money Globally</h1>
           <p>
-            <span class="h2 py-1 px-3 bg-white text-primary round-24">SendMonee</span>
+            <span class="h3 py-1 px-3 bg-white text-primary round-24">SendMonee</span>
           </p>
           <div class="vec-wrpper">
             <img src="/img/login/avatar-1.png" class="avatar one" alt="avatar">
@@ -48,7 +52,7 @@ useHead({
             <img src="/img/login/avatar-3.png" class="avatar three" alt="avatar">
             <img src="/img/login/avatar-4.png" class="avatar four" alt="avatar">
             <img src="/img/login/business-man-vector.png" class="big-vector" alt="Vector">
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -63,39 +67,11 @@ useHead({
 }
 .login-banner {
   border-radius: 22px;
-  flex-direction: column;
-}
-.vec-wrpper {
-  margin-top: auto;
-  position: relative;
-  width: 100%;
 }
 .big-vector {
   position: relative;
-  bottom: -45px;
-  width: 100%;
-}
-.vec-wrpper .avatar {
-  position: absolute;
-}
-.avatar.one {
-  top: 250px;
-  left: 80px;
-  z-index: 1;
-}
-.avatar.two {
-  top: 80px;
-  left: 80px;
-  z-index: 1;
-}
-.avatar.three {
-  top: 50px;
-  right: 80px;
-  z-index: 1;
-}
-.avatar.four {
-  top: 290px;
-  right: 80px;
-  z-index: 1;
+  bottom: -20px;
+  max-width: 100%;
+  max-height: calc(100vh - 60px);
 }
 </style>
