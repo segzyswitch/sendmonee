@@ -11,7 +11,7 @@ useHead({
   <div>
     <div class="row login-row">
       <div class="col-6 p-0 my-auto">
-        <div class="col-6 col-md-9 col-lg-6 px-0 mx-auto">
+        <div class="col-md-9 col-xl-7 col-6 px-0 mx-auto">
           <p class="text-center mb-4"><img src="/favicon.png" width="85" alt="SendMonee"></p>
           <h2>Log in</h2>
           <p class="d-block text-muted">Welcome back! Please enter your details.</p>
@@ -36,7 +36,7 @@ useHead({
           </form>
         </div>
       </div>
-      <div class="col-6">
+      <div class="col-6" oncontextmenu="event.preventDefault()">
         <div class="w-100 bg-primary login-banner h-100 d-flex">
           <img src="/img/login/login-banner.png"
             class="big-vector mt-auto mx-auto"
