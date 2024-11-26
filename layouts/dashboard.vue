@@ -1,10 +1,10 @@
 <template>
   <div class="container-fluid bg-primary p-0 d-flex">
-    <div style="width:280px!important;">
+    <div class="sidebar-wrapper">
       <div class="sidebar px-3 pt-4">
         <p class="text-center mb-4">
           <router-link to="/dashboard" class="btn p-0">
-            <svg width="197" height="41" viewBox="0 0 197 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg style="max-width:100%;" width="197" height="41" viewBox="0 0 197 41" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6.76157 22.7941L7.00765 15.0477L9.07852 17.1116L19.5995 6.6258C20.3604 5.86738 20.739 4.87502 20.739 3.87889C20.739 2.88275 20.3604 1.89417 19.5995 1.13574C18.8385 0.377324 17.8428 0 16.8433 0C15.8439 0 14.852 0.381097 14.091 1.13574L2.97569 12.214C2.00273 13.1799 1.26827 14.3006 0.772318 15.4967C0.257439 16.7419 0 18.0663 0 19.3869C0 20.7075 0.257439 22.0357 0.772318 23.2771C1.26827 24.4732 2.00273 25.5939 2.97569 26.5636C3.94488 27.5333 5.06928 28.2653 6.2694 28.7596C7.51874 29.2728 8.84758 29.5294 10.1726 29.5294C11.4977 29.5294 12.8303 29.2728 14.0759 28.7596C15.276 28.2653 16.4004 27.5333 17.3734 26.5636C13.2051 30.7179 6.58742 28.2465 6.75778 22.7904L6.76157 22.7941Z" fill="white"/>
               <path d="M18.5351 14.4289L12.4588 20.4849L14.5297 22.5489L6.75728 22.7942C6.58312 28.2503 13.2008 30.7217 17.3729 26.5674L23.4492 20.5113L21.3783 18.4474L29.1507 18.2021C29.3249 12.7687 22.7564 10.2972 18.5843 14.3836C18.5692 14.3987 18.5541 14.4138 18.5351 14.4289Z" fill="white"/>
               <path d="M29.1532 18.2022L28.9109 25.9524L26.8363 23.8884L16.3153 34.3743C15.5544 35.1327 15.1758 36.125 15.1758 37.1174C15.1758 38.1098 15.5544 39.1059 16.3153 39.8643C17.0763 40.6227 18.072 41.0001 19.0714 41.0001C20.0709 41.0001 21.0628 40.619 21.8276 39.8643L32.9429 28.7861C33.9121 27.8201 34.6465 26.6995 35.1425 25.4996C35.6573 24.2582 35.9148 22.93 35.9148 21.6094C35.9148 20.2888 35.6573 18.9606 35.1425 17.7192C34.6465 16.5231 33.9121 15.4024 32.9429 14.4327C31.9699 13.4667 30.8493 12.7347 29.6454 12.2404C28.396 11.7273 27.0672 11.4707 25.7421 11.4707C24.4171 11.4707 23.0845 11.7273 21.8389 12.2404C20.6577 12.7272 19.5522 13.4441 18.5906 14.3874C22.7627 10.2972 29.3274 12.7725 29.157 18.2059L29.1532 18.2022Z" fill="white"/>
@@ -68,10 +68,10 @@
           </router-link>
         </div>
         <div class="w-100 d-flex mt-auto py-3">
-          <img src="/img/dashboard/avatar-1.png" class="my-auto" alt="avatar">
-          <div class="w-100 text-light ps-2">
+          <img src="/img/dashboard/avatar-1.png" width="40" class="my-auto" alt="avatar">
+          <div class="text-light ps-2" style="width:calc(100% - 62px);">
             <span class="d-block m-9">Admin Ola</span>
-            <small>isaac@sendmonee.com</small>
+            <small class="d-block text-truncate">isaac@sendmonee.com</small>
           </div>
           <router-link to="/" class="btn p-0">
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -81,13 +81,15 @@
         </div>
       </div>
     </div>
-    <div class="col">
+    <div class="main-container">
       <slot />
     </div>
   </div>
 </template>
 
 <style scoped>
+.sidebar-wrapper { width: 280px; }
+.main-container { width: calc(100vw - 280px); }
 .sidebar {
   height: 100vh;
   display: flex;
@@ -98,6 +100,11 @@
   left: 0;
   top: 0;
   background-color: var(--thm-primary);
+}
+@media only screen and (max-width: 1040px) {
+  .sidebar-wrapper { width: 240px; }
+  .sidebar { width: 240px; }
+  .main-container { width: calc(100vw - 240px); }
 }
 .sidebar .nav-link {
   padding: 8px 12px;

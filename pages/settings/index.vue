@@ -78,7 +78,7 @@ useHead({
           <div class="my-forms pb-3 border-bottom">
             <div class="row">
               <div class="col-3">
-                <label>Your photo</label>
+                <label class="d-block">Your photo</label>
                 <small class="text-muted">This will be displayed on your profile.</small>
               </div>
               <div class="col-6">
@@ -156,7 +156,7 @@ useHead({
                 <div class="w-100 ps-2">
                   <p class="d-flex w-100 m-0">
                     <span>2018 Macbook Pro 15-inch</span>
-                    <span class="ms-auto px-2 round-12 text-success border border-success">
+                    <span class="ms-auto my-auto px-2 round-12 text-success border border-success" style="min-width:75px;">
                       <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none">
                         <circle cx="4" cy="4" r="3" fill="#039855"/>
                       </svg>

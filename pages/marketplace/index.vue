@@ -116,9 +116,12 @@ useHead({
             </thead>
             <tbody>
               <tr>
-                <td>
+                <td class="d-flex">
                   <input type="checkbox" style="scale:1.1">
-                  <span class="ps-2"><img src="/img/flags/GB.png" width="30" /> GBP</span>
+                  <div class="ps-2 d-flex">
+                    <img src="/img/flags/GB.png" width="30" />
+                    <span class="ps-1 my-auto">GBP</span>
+                  </div>
                 </td>
                 <td>$1.35</td>
                 <td>$30,000</td>
@@ -136,9 +139,12 @@ useHead({
                 <td><RouterLink to="/marketplace/101" class="text-primary">View</RouterLink></td>
               </tr>
               <tr>
-                <td>
+                <td class="d-flex">
                   <input type="checkbox" style="scale:1.1">
-                  <span class="ps-2"><img src="/img/flags/US.png" width="30" /> USD</span>
+                  <div class="d-flex ps-2">
+                    <img src="/img/flags/US.png" width="30" />
+                    <span class="ps-1 my-auto">USD</span>
+                  </div>
                 </td>
                 <td>$1.35</td>
                 <td>$30,000</td>
@@ -156,9 +162,12 @@ useHead({
                 <td><RouterLink to="/marketplace/101" class="text-primary">View</RouterLink></td>
               </tr>
               <tr>
-                <td>
+                <td class="d-flex">
                   <input type="checkbox" style="scale:1.1">
-                  <span class="ps-2"><img src="/img/flags/GB.png" width="30" /> GBP</span>
+                  <div class="d-flex ps-2">
+                    <img src="/img/flags/GB.png" width="30" />
+                    <span class="my-auto ps-1">GBP</span>
+                  </div>
                 </td>
                 <td>$1.35</td>
                 <td>$30,000</td>
@@ -176,9 +185,12 @@ useHead({
                 <td><RouterLink to="/marketplace/101" class="text-primary">View</RouterLink></td>
               </tr>
               <tr>
-                <td>
+                <td class="d-flex">
                   <input type="checkbox" style="scale:1.1">
-                  <span class="ps-2"><img src="/img/flags/US.png" width="30" /> USD</span>
+                  <div class="d-flex ps-2">
+                    <img src="/img/flags/US.png" width="30" />
+                    <span class="my-auto ps-1">USD</span>
+                  </div>
                 </td>
                 <td>$1.35</td>
                 <td>$30,000</td>

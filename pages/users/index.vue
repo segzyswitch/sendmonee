@@ -218,7 +218,7 @@ const chartOptions = reactive({
           </div>
         </div>
         <div class="w-100 px-3">
-          <table class="table small">
+          <table class="table small table-responsive">
             <thead>
               <tr>
                 <th><input type="checkbox" style="scale:1.1"> <span class="ps-1">Name</span></th>
@@ -231,13 +231,15 @@ const chartOptions = reactive({
             </thead>
             <tbody>
               <tr>
-                <td class="d-flex">
-                  <input type="checkbox" style="scale:1.1">
-                  <div class="w-100 d-flex ps-2">
-                    <img src="/public/img/dashboard/avatar-1.png" class="my-auto" alt="user" />
-                    <div class="w-100 small ps-2">
-                      <span class="d-block">Olamilekan Daniel</span>
-                      <span class="text-muted">#001</span>
+                <td class="d-block">
+                  <div class="w-100 d-flex">
+                    <input type="checkbox" style="scale:1.1">
+                    <div class="w-100 d-flex ps-2">
+                      <img src="/public/img/dashboard/avatar-1.png" class="my-auto" alt="user" />
+                      <div class="w-100 small ps-2">
+                        <span class="d-block">Olamilekan Daniel</span>
+                        <span class="text-muted">#001</span>
+                      </div>
                     </div>
                   </div>
                 </td>

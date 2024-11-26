@@ -107,7 +107,7 @@ const chartOptions = {
                 </p>
               </div>
               <div class="ms-auto ps-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="131" height="66" viewBox="0 0 131 66" fill="none">
+                <svg style="max-width:100%;" xmlns="http://www.w3.org/2000/svg" width="131" height="66" viewBox="0 0 131 66" fill="none">
                   <path d="M129.332 1C108.536 2.73299 107.248 44.2218 86.6654 49C69.6922 52.9402 61.0975 30.5738 43.9987 33C25.4524 35.6316 19.5175 58.9382 1.33203 65H129.332V1Z" fill="#ECFDF3"/>
                   <path d="M129.332 1C108.536 2.73299 107.248 44.2218 86.6654 49C69.6922 52.9402 61.0975 30.5738 43.9987 33C25.4524 35.6316 19.5175 58.9382 1.33203 65H129.332V1Z" fill="url(#paint0_linear_1212_20171)"/>
                   <path d="M1.33203 65C19.5175 58.9382 25.4524 35.6316 43.9987 33C61.0975 30.5738 69.6922 52.9402 86.6654 49C107.248 44.2218 108.536 2.73299 129.332 1" stroke="#12B76A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -145,7 +145,7 @@ const chartOptions = {
                 </p>
               </div>
               <div class="ms-auto ps-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="131" height="66" viewBox="0 0 131 66" fill="none">
+                <svg style="max-width:100%;" xmlns="http://www.w3.org/2000/svg" width="131" height="66" viewBox="0 0 131 66" fill="none">
                   <path d="M1.66406 1C22.46 2.73299 23.7478 44.2218 44.3307 49C61.3038 52.9402 69.8985 30.5738 86.9974 33C105.544 35.6316 111.479 58.9382 129.664 65H1.66406V1Z" fill="#FEF3F2"/>
                   <path d="M1.66406 1C22.46 2.73299 23.7478 44.2218 44.3307 49C61.3038 52.9402 69.8985 30.5738 86.9974 33C105.544 35.6316 111.479 58.9382 129.664 65H1.66406V1Z" fill="url(#paint0_linear_1212_20182)"/>
                   <path d="M129.664 65C111.479 58.9382 105.544 35.6316 86.9974 33C69.8985 30.5738 61.3038 52.9402 44.3307 49C23.7478 44.2218 22.46 2.73299 1.66406 1" stroke="#F04438" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -183,7 +183,7 @@ const chartOptions = {
                 </p>
               </div>
               <div class="ms-auto ps-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="131" height="66" viewBox="0 0 131 66" fill="none">
+                <svg style="max-width:100%;" xmlns="http://www.w3.org/2000/svg" width="131" height="66" viewBox="0 0 131 66" fill="none">
                   <path d="M129.332 1C108.536 2.73299 107.248 44.2218 86.6654 49C69.6922 52.9402 61.0975 30.5738 43.9987 33C25.4524 35.6316 19.5175 58.9382 1.33203 65H129.332V1Z" fill="#ECFDF3"/>
                   <path d="M129.332 1C108.536 2.73299 107.248 44.2218 86.6654 49C69.6922 52.9402 61.0975 30.5738 43.9987 33C25.4524 35.6316 19.5175 58.9382 1.33203 65H129.332V1Z" fill="url(#paint0_linear_1212_20171)"/>
                   <path d="M1.33203 65C19.5175 58.9382 25.4524 35.6316 43.9987 33C61.0975 30.5738 69.6922 52.9402 86.6654 49C107.248 44.2218 108.536 2.73299 129.332 1" stroke="#12B76A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -202,7 +202,7 @@ const chartOptions = {
     </section>
 
     <section class="row mb-5">
-      <div class="col-7">
+      <div class="col-md-9 col-7">
         <div class="w-100 border shadow-sm round-12 overflow-auto">
           <table class="table small m-0 fx-table">
             <thead>
@@ -232,7 +232,7 @@ const chartOptions = {
     </section>
 
     <section class="row">
-      <div class="col-sm-8">
+      <div class="col-md-10 col-8">
         <div class="w-100 d-flex mb-4">
           <ul class="nav nav-pills mp-pills">
             <li class="nav-item">
