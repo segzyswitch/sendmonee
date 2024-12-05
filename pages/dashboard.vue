@@ -5,12 +5,114 @@ definePageMeta({
 useHead({
   title: 'Dashboard - SendMonee',
 });
+
+// Import API
+import Request from '~/services/api';
+// Import Notyf
+import { Notyf } from 'notyf';
+const notyf = new Notyf();
+// Inport router
+import { useRouter } from 'vue-router';
+// Use the router instance
+const router = useRouter();
+
+const overviewStat = ref({
+  total_active_users: "...",
+  total_revenue: "0",
+  total_transactions: "...",
+  total_users: "...",
+  total_pending_transactions: '...',
+  total_newly_signup_users: "..."
+});
+const loadTrans = ref(false);
+const loadAct = ref(false);
+const recentTransactions:any = ref([]);
+const recentActivities:any = ref([]);
+
+// Force Logout
+function forceLogout() {
+  notyf.error('Session expired, please login');
+  // sessionStorage.removeItem('access_token');
+  // sessionStorage.removeItem('user_data');
+  // router.push('/');
+}
+
+async function getOverview() {
+  try {
+    const response = await Request.overviewStat();
+    overviewStat.value = response.data.data;
+    // console.log(response)
+  } catch (err: any) {
+    if (err.status == 401) {
+      forceLogout();
+      return false;
+    }
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+async function getWalletTransactions() {
+  loadTrans.value = true;
+  try {
+    const response = await Request.allWalletTransactions();
+    recentTransactions.value = response.data.data;
+    loadTrans.value = false;
+    // console.log(response)
+  } catch (err: any) {
+    loadTrans.value = false;
+    if (err.status == 401) {
+      forceLogout();
+      return false;
+    }
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+async function getRecentActivities() {
+  loadAct.value = true;
+  try {
+    const response = await Request.recentActivities();
+    recentActivities.value = response.data.data;
+    loadAct.value = false;
+    // console.log(response)
+  } catch (err: any) {
+    loadAct.value = false;
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+
+function formatDate(input: string): string {
+  const date = new Date(input); // Create a Date object from the input string
+  // Array of month names
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+  // Get the parts of the date
+  const month = months[date.getMonth()]; // Get the month name
+  const day = date.getDate(); // Get the day of the month
+  const hours = date.getHours(); // Get the hours (24-hour format)
+  const minutes = date.getMinutes(); // Get the minutes
+  const ampm = hours >= 12 ? 'PM' : 'AM'; // Determine if it's AM or PM
+  // Convert to 12-hour format
+  const hours12 = hours % 12;
+  const displayHours = hours12 === 0 ? 12 : hours12; // Handle 12:00 PM/AM case
+  const displayMinutes = minutes < 10 ? '0' + minutes : minutes; // Add leading zero for single-digit minutes
+  // Format and return the string
+  return `${month} ${day}, ${displayHours}:${displayMinutes}${ampm}`;
+}
+
+// Default Methods
+getOverview();
+getWalletTransactions();
+getRecentActivities();
 </script>
 
 
 <template>
   <div class="bg-white page-wrapper px-4 py-5 mt-3">
-    <section class="w-100 d-flex mb-5">
+    <header class="w-100 d-flex mb-5">
       <h2 class="fw-semibold my-auto">Welcome, Admin</h2>
       <div class="my-forms mb-0 ms-auto my-auto search-input">
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -18,26 +120,26 @@ useHead({
         </svg>
         <input type="search" class="form-control" placeholder="Search">
       </div>
-    </section>
+    </header>
 
     <section class="mb-5">
       <div class="row mb-4">
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Total Users</small>
-            <h4 class="fw-semibold m-0">2,420</h4>
+            <h4 class="fw-semibold m-0">{{ overviewStat.total_users }}</h4>
           </div>
         </div>
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Active Userss</small>
-            <h4 class="fw-semibold m-0">1,210</h4>
+            <h4 class="fw-semibold m-0">{{ overviewStat.total_active_users }}</h4>
           </div>
         </div>
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">New sign-ups</small>
-            <h4 class="fw-semibold m-0">316</h4>
+            <h4 class="fw-semibold m-0">{{ overviewStat.total_newly_signup_users }}</h4>
           </div>
         </div>
       </div>
@@ -45,19 +147,19 @@ useHead({
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Total Transactions</small>
-            <h4 class="fw-semibold m-0">20,420</h4>
+            <h4 class="fw-semibold m-0">{{ overviewStat.total_transactions }}</h4>
           </div>
         </div>
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Pending Transactions</small>
-            <h4 class="fw-semibold m-0">50</h4>
+            <h4 class="fw-semibold m-0">{{ overviewStat.total_pending_transactions }}</h4>
           </div>
         </div>
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Total Revenue</small>
-            <h4 class="fw-semibold m-0">$100,000</h4>
+            <h4 class="fw-semibold m-0">{{ overviewStat.total_revenue.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
           </div>
         </div>
       </div>
@@ -68,7 +170,7 @@ useHead({
         <h6 class="my-auto fw-semibold">Recent transactions</h6>
         <div class="ms-auto">
           <button class="btn btn-sm btn-default me-3">Download</button>
-          <button class="btn btn-sm btn-primary">View all</button>
+          <RouterLink to="/transactions" class="btn btn-sm btn-primary">View all</RouterLink>
         </div>
       </div>
       <div class="w-100 border rounded-3 p-3">
@@ -84,21 +186,29 @@ useHead({
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">May 5, 4:20 PM</span></td>
-              <td>Olamilekan Daniel</td>
-              <td>Deji Smith</td>
-              <td>₦350.74</td>
-              <td><span class="bg-success-light text-success rounded px-1">Successful</span></td>
+            <tr v-for="(item, idx) in recentTransactions" :key="idx">
+              <td>
+                <input type="checkbox" style="scale:1.1">
+                <span class="ps-1">{{ formatDate(item.transactionDate) }}</span>
+              </td>
+              <td>{{item.receiver}}</td>
+              <td>{{item.sender}}</td>
+              <td>₦{{String(item.amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</td>
+              <td>
+                <span v-if="item?.transactionStatus?.trim()=='Successful'" class="bg-success-light text-success rounded px-1">Successful</span>
+                <span v-else class="bg-warning-light text-warning rounded px-1">pending</span>
+              </td>
               <td><a href="javascript:void(0)" class="text-warning">View</a></td>
             </tr>
-            <tr>
-              <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">May 5, 4:20 PM</span></td>
-              <td>Olamilekan Daniel</td>
-              <td>Deji Smith</td>
-              <td>₦350.74</td>
-              <td><span class="bg-warning-light text-warning rounded px-1">pending</span></td>
-              <td><a href="javascript:void(0)" class="text-warning">View</a></td>
+            <tr v-if="loadTrans==true">
+              <td colspan="6" class="py-4 text-center">
+                <i class="spinner-border text-primary"></i>
+              </td>
+            </tr>
+            <tr v-else-if="recentTransactions.length==0">
+              <td colspan="6" class="py-4 text-center">
+                <span class="h4">No data found!</span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -113,56 +223,28 @@ useHead({
           <button class="btn btn-sm btn-primary">View all</button>
         </div>
       </div>
-      <div class="row">
-        <div class="col-6">
+      <div class="w-100 text-center py-5" v-if="loadAct==true">
+        <i class="spinner-border text-primary"></i>
+      </div>
+      <div class="row" v-else>
+        <div class="col-6" v-for="(item, idx) in recentActivities" :key="idx">
           <div class="w-100 activity-item px-5 d-flex">
             <div class="img">
-              <img src="/img/dashboard/avatar-1.png" alt="avatar" />
-              <span class="indicator"></span>
+              <img src="/img/dashboard/avatar-1.png" width="42" alt="avatar" />
+              <span class="indicator" v-if="item.logStatus=='Online'"></span>
             </div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
+            <div class="w-100 ps-2 my-auto">
+              <p class="m-0">
+                <span class="text-capitalize">{{`${item.first_name.toLowerCase()} ${item.last_name.toLowerCase()}`}}</span>
+                <small class="text-muted ps-2">{{item.logTimer}}</small>
+              </p>
+              <span class="d-block text-truncate">{{ item.logMessage }}</span>
             </div>
           </div>
         </div>
-        <div class="col-6">
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-        </div>
+      </div>
+      <div class="w-100 py-4 text-center" v-if="loadAct==false && recentActivities.length==0">
+        <span class="h4">No data found!</span>
       </div>
     </section>
   </div>

@@ -1,3 +1,46 @@
+<script setup lang="ts">
+// Inport router
+import { useRouter } from 'vue-router';
+// Use the router instance
+const router = useRouter();
+// Import Notyf
+import { Notyf } from 'notyf';
+const notyf = new Notyf();
+// Import API
+import Request from '~/services/api';
+
+const loadReq = ref(false);
+
+import { Modal } from 'bootstrap';
+const modalElement = ref<HTMLElement | null>(null);
+let modalInstance: Modal | null = null;
+onMounted(() => {
+  modalElement.value = document.getElementById('logoutModal') as HTMLElement;
+  modalInstance = new Modal(modalElement.value);
+  // modalInstance.show();
+  // setTimeout(() => {
+  //   modalInstance?.hide();
+  // }, 2000);
+});
+
+// Logout();
+async function Logout() {
+  loadReq.value = true;
+  try {
+    const response = await Request.Logout();
+    notyf.success(response.data.message);
+    // close logout modal
+    modalInstance?.hide();
+    loadReq.value = false;
+    router.push('/');
+  } catch (err: any) {
+    notyf.error(err?.response?.data?.message?? 'Check connection and try again');
+    loadReq.value = false;
+    console.log(err);
+  }
+}
+</script>
+
 <template>
   <div class="container-fluid bg-primary p-0 d-flex">
     <div class="sidebar-wrapper">
@@ -67,23 +110,60 @@
             <span class="ps-2 my-auto">Settings</span>
           </router-link>
         </div>
-        <div class="w-100 d-flex mt-auto py-3">
+        <footer class="w-100 d-flex mt-auto py-3">
           <img src="/img/dashboard/avatar-1.png" width="40" class="my-auto" alt="avatar">
           <div class="text-light ps-2" style="width:calc(100% - 62px);">
             <span class="d-block m-9">Admin Ola</span>
             <small class="d-block text-truncate">isaac@sendmonee.com</small>
           </div>
-          <router-link to="/" class="btn p-0">
+          <a href="#logoutModal" data-bs-toggle="modal" class="btn p-0">
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M21.3333 22.1667L25.5 18M25.5 18L21.3333 13.8333M25.5 18H15.5M15.5 10.5H14.5C13.0999 10.5 12.3998 10.5 11.865 10.7725C11.3946 11.0122 11.0122 11.3946 10.7725 11.865C10.5 12.3998 10.5 13.0999 10.5 14.5V21.5C10.5 22.9001 10.5 23.6002 10.7725 24.135C11.0122 24.6054 11.3946 24.9878 11.865 25.2275C12.3998 25.5 13.0999 25.5 14.5 25.5H15.5" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-          </router-link>
-        </div>
+          </a>
+        </footer>
       </div>
     </div>
     <div class="main-container">
       <slot />
     </div>
+    
+    <!-- Delete wallet Modal -->
+      <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content w-75 mx-auto">
+            <div class="modal-header border-0 position-relative">
+              <div class="w-100 text-center">
+                <svg class="mb-3" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#FFECEC"/>
+                  <path d="M14 8l4 4m0 0l-4 4m4-4H9" stroke="#F44336" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 16V8" stroke="#F44336" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h6 class="modal-title fw-semibold" id="logoutModalLabel">Logout your account</h6>
+                <small class="text-muted">Are you sure you want to logout from this device?</small>
+              </div>
+              <button type="button"
+                class="btn-close position-absolute"
+                data-bs-dismiss="modal" aria-label="Close"
+                style="top:20px;right:20px">
+              </button>
+            </div>
+            <div class="modal-footer d-block px-2 border-0">
+              <div class="row mb-2">
+                <div class="col-6">
+                  <button type="button" class="btn border w-100" data-bs-dismiss="modal">Close</button>
+                </div>
+                <div class="col-6">
+                  <button type="button" :disabled="loadReq==true" @click="Logout()" class="btn btn-danger w-100">
+                    <i v-if="loadReq==true">loading...</i>
+                    <span v-else>Logout</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
   </div>
 </template>
 

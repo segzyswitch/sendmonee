@@ -5,6 +5,7 @@
   --thm-primary-light: #F3F7F7;
   --thm-success: #06A561;
   --thm-success-light: #C4F8E2;
+  --thm-cyan: #CDF4F7;
   --thm-warning: #E4C31C;
   --thm-warning-light: rgba(248, 233, 160, 0.50);
   --thm-danger: #D92D20;
@@ -17,6 +18,7 @@ body {
 
 /* Helpers */
 .bg-light { background-color: var(--thm-light)!important; }
+.bg-cyan { background-color: var(--thm-cyan)!important; }
 .bg-primary { background-color: var(--thm-primary)!important; }
 .bg-primary-light { background-color: var(--thm-primary-light)!important; }
 .bg-success { background-color: var(--thm-success); }
