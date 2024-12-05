@@ -32,9 +32,9 @@ const recentActivities:any = ref([]);
 // Force Logout
 function forceLogout() {
   notyf.error('Session expired, please login');
-  // sessionStorage.removeItem('access_token');
-  // sessionStorage.removeItem('user_data');
-  // router.push('/');
+  sessionStorage.removeItem('access_token');
+  sessionStorage.removeItem('user_data');
+  router.push('/');
 }
 
 async function getOverview() {
@@ -60,10 +60,6 @@ async function getWalletTransactions() {
     // console.log(response)
   } catch (err: any) {
     loadTrans.value = false;
-    if (err.status == 401) {
-      forceLogout();
-      return false;
-    }
     notyf.error(err.message);
     console.log(err);
   }

@@ -64,9 +64,10 @@ async function Login() {
     router.push('/dashboard');
     // console.log(response.data);
   } catch (err: any) {
-    notyf.error(err?.response?.data?.message?? 'Incorrect cridentials');
     loadReq.value = false;
     console.log(err);
+    if (err.response.data) return notyf.error(err.response.data.message);
+    notyf.error(err.message)
   }
 }
 </script>
