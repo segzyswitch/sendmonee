@@ -128,7 +128,7 @@ getRecentActivities();
         </div>
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
-            <small class="text-muted d-block mb-1">Active Userss</small>
+            <small class="text-muted d-block mb-1">Active Users</small>
             <h4 class="fw-semibold m-0">{{ overviewStat.total_active_users }}</h4>
           </div>
         </div>
