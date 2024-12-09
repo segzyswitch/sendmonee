@@ -16,6 +16,8 @@ import { useRouter } from 'vue-router';
 // Use the router instance
 const router = useRouter();
 
+// Set active currency
+const activeCurrency = ref('₦');
 const overviewStat = ref({
   total_active_users: "...",
   total_revenue: "0",
@@ -26,8 +28,27 @@ const overviewStat = ref({
 });
 const loadTrans = ref(false);
 const loadAct = ref(false);
+const Filters:any = ref({
+  currency: ''
+});
+const filterOptions = [
+  {id:'₦', name:'NGN'},
+  {id:'$' ,name:'USD'},
+  {id:'$' ,name:'CAD'},
+  {id:'£', name:'GBP'}
+];
+
 const recentTransactions:any = ref([]);
 const recentActivities:any = ref([]);
+
+function changeFilter(filter:any) {
+  const Filter = Filters.value;
+  Filter.currency = filter.name;
+  activeCurrency.value = filter.id;
+  // return console.log(Filters.value);
+  getOverview();
+  getWalletTransactions();
+}
 
 // Force Logout
 function forceLogout() {
@@ -39,7 +60,7 @@ function forceLogout() {
 
 async function getOverview() {
   try {
-    const response = await Request.overviewStat();
+    const response = await Request.overviewStat(Filters.value);
     overviewStat.value = response.data.data;
     // console.log(response)
   } catch (err: any) {
@@ -54,7 +75,7 @@ async function getOverview() {
 async function getWalletTransactions() {
   loadTrans.value = true;
   try {
-    const response = await Request.allWalletTransactions();
+    const response = await Request.allWalletTransactions(Filters.value);
     recentTransactions.value = response.data.data;
     loadTrans.value = false;
     // console.log(response)
@@ -110,11 +131,27 @@ getRecentActivities();
   <div class="bg-white page-wrapper px-4 py-5 mt-3">
     <header class="w-100 d-flex mb-5">
       <h2 class="fw-semibold my-auto">Welcome, Admin</h2>
-      <div class="my-forms mb-0 ms-auto my-auto search-input">
-        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M17.5 17.5L14.5834 14.5833M16.6667 9.58333C16.6667 13.4954 13.4954 16.6667 9.58333 16.6667C5.67132 16.6667 2.5 13.4954 2.5 9.58333C2.5 5.67132 5.67132 2.5 9.58333 2.5C13.4954 2.5 16.6667 5.67132 16.6667 9.58333Z" stroke="#667085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <input type="search" class="form-control" placeholder="Search">
+      <div class="ms-auto my-auto">
+        <div class="my-forms mb-0 search-input me-3 d-inline-block">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M17.5 17.5L14.5834 14.5833M16.6667 9.58333C16.6667 13.4954 13.4954 16.6667 9.58333 16.6667C5.67132 16.6667 2.5 13.4954 2.5 9.58333C2.5 5.67132 5.67132 2.5 9.58333 2.5C13.4954 2.5 16.6667 5.67132 16.6667 9.58333Z" stroke="#667085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input type="search" class="form-control" placeholder="Search">
+        </div>
+        <div class="dropdown d-inline-block me-3">
+          <button class="btn bg-cyan btn-sm px-3" data-bs-toggle="dropdown" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 10H15M2.5 5H17.5M7.5 15H12.5" stroke="#016D77" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="ps-2 my-auto" v-if="Filters.currency">{{ Filters.currency }}</span>
+            <span class="ps-2 my-auto" v-else>Filters</span>
+          </button>
+          <ul class="dropdown-menu">
+            <li v-for="filter in filterOptions">
+              <a @click="changeFilter(filter)" class="dropdown-item" href="#">{{filter.name}}</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </header>
 
@@ -155,7 +192,7 @@ getRecentActivities();
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Total Revenue</small>
-            <h4 class="fw-semibold m-0">{{ overviewStat.total_revenue.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
+            <h4 class="fw-semibold m-0">{{ activeCurrency +''+ overviewStat.total_revenue.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
           </div>
         </div>
       </div>
@@ -181,7 +218,14 @@ getRecentActivities();
               <th>Action</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody v-if="loadTrans==true">
+            <tr>
+              <td colspan="6" class="py-4 text-center">
+                <i class="spinner-border text-primary"></i>
+              </td>
+            </tr>
+          </tbody>
+          <tbody v-else>
             <tr v-for="(item, idx) in recentTransactions" :key="idx">
               <td>
                 <input type="checkbox" style="scale:1.1">
@@ -189,19 +233,14 @@ getRecentActivities();
               </td>
               <td>{{item.receiver}}</td>
               <td>{{item.sender}}</td>
-              <td>₦{{String(item.amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</td>
+              <td>{{ activeCurrency +''+ String(item.amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</td>
               <td>
                 <span v-if="item?.transactionStatus?.trim()=='Successful'" class="bg-success-light text-success rounded px-1">Successful</span>
                 <span v-else class="bg-warning-light text-warning rounded px-1">pending</span>
               </td>
               <td><a href="javascript:void(0)" class="text-warning">View</a></td>
             </tr>
-            <tr v-if="loadTrans==true">
-              <td colspan="6" class="py-4 text-center">
-                <i class="spinner-border text-primary"></i>
-              </td>
-            </tr>
-            <tr v-else-if="recentTransactions.length==0">
+            <tr v-if="recentTransactions.length==0">
               <td colspan="6" class="py-4 text-center">
                 <span class="h4">No data found!</span>
               </td>
@@ -226,7 +265,7 @@ getRecentActivities();
         <div class="col-6" v-for="(item, idx) in recentActivities" :key="idx">
           <div class="w-100 activity-item px-5 d-flex">
             <div class="img">
-              <img src="/img/dashboard/avatar-1.png" width="42" alt="avatar" />
+              <img src="/img/dashboard/avatar-0.png" width="42" alt="avatar" />
               <span class="indicator" v-if="item.logStatus=='Online'"></span>
             </div>
             <div class="w-100 ps-2 my-auto">
@@ -234,7 +273,7 @@ getRecentActivities();
                 <span class="text-capitalize">{{`${item.first_name.toLowerCase()} ${item.last_name.toLowerCase()}`}}</span>
                 <small class="text-muted ps-2">{{item.logTimer}}</small>
               </p>
-              <span class="d-block text-truncate">{{ item.logMessage }}</span>
+              <small class="d-block text-truncate text-muted" style="max-width:80%;">{{ item.logMessage }}</small>
             </div>
           </div>
         </div>

@@ -31,17 +31,19 @@ class Request {
   }
 
   // Dashboard
-  static overviewStat() {
+  static overviewStat(Filters: any) {
     const ACCESS_TOKEN = sessionStorage.getItem('access_token');
     return Axios.get('/api/v1/admin/overview_stat', {
+      params: Filters,
       headers: {
         Authorization: `Bearer ${ACCESS_TOKEN}`,
       },
     });
   }
-  static allWalletTransactions() {
+  static allWalletTransactions(Filters: any) {
     const ACCESS_TOKEN = sessionStorage.getItem('access_token');
     return Axios.get('/api/v1/admin/all_wallet_transactions', {
+      params: Filters,
       headers: {
         Authorization: `Bearer ${ACCESS_TOKEN}`,
       },
