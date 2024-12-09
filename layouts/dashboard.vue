@@ -10,6 +10,7 @@ const notyf = new Notyf();
 import Request from '~/services/api';
 
 const loadReq = ref(false);
+const userData:any = JSON.parse( sessionStorage.getItem('user_data') as string );
 
 import { Modal } from 'bootstrap';
 const modalElement = ref<HTMLElement | null>(null);
@@ -113,7 +114,7 @@ async function Logout() {
         <footer class="w-100 d-flex mt-auto py-3">
           <img src="/img/dashboard/avatar-1.png" width="40" class="my-auto" alt="avatar">
           <div class="text-light ps-2" style="width:calc(100% - 62px);">
-            <span class="d-block m-9">Admin Ola</span>
+            <span class="d-block m-9">{{`${userData.first_name} ${userData.last_name}`}}</span>
             <small class="d-block text-truncate">isaac@sendmonee.com</small>
           </div>
           <a href="#logoutModal" data-bs-toggle="modal" class="btn p-0">

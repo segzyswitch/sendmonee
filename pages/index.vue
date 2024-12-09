@@ -57,7 +57,7 @@ async function Login() {
     const response = await Request.Login(Forms);
     loadReq.value = false;
     await sessionStorage.setItem('access_token', response.data.data.access_token);
-    await sessionStorage.setItem('user_data', response.data.data.user);
+    await sessionStorage.setItem('user_data', JSON.stringify(response.data.data.user));
     notyf.success(response.data.message);
     fd.email = '';
     fd.password = '';

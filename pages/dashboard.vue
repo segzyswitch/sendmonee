@@ -192,7 +192,7 @@ getRecentActivities();
         <div class="col-4">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Total Revenue</small>
-            <h4 class="fw-semibold m-0">{{ activeCurrency +''+ overviewStat.total_revenue.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
+            <h4 class="fw-semibold m-0">{{ overviewStat.total_revenue.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
           </div>
         </div>
       </div>
