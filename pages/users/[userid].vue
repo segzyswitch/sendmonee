@@ -3,13 +3,109 @@ definePageMeta({
   layout: 'dashboard'
 });
 useHead({
-  title: 'James Smith | User Management - SendMonee',
+  title: `User Management - SendMonee`,
 });
+
+// Import API
+import Request from '~/services/api';
+// Import Notyf
+import { Notyf } from 'notyf';
+const notyf = new Notyf();
+// Inport router
+import { useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
+// Use the router instance
+const router = useRouter();
+const route = useRoute();
+
+// Force Logout
+function forceLogout() {
+  notyf.error('Session expired, please login');
+  sessionStorage.removeItem('access_token');
+  sessionStorage.removeItem('user_data');
+  router.push('/');
+}
+
+// Userid from route
+const sendmoneeTag = route.params.userid;
+
+const userData:Record<any, any> = ref({});
+// Overview Stat
+async function getUserData() {
+  try {
+    const response = await Request.singleUser(sendmoneeTag);
+    userData.value = response.data.data;
+    useHead({
+      title: `${userData.value.firstName} ${userData.value.lastName} | User Management - SendMonee`,
+    });
+  } catch (err: any) {
+    if (err.status == 401) {
+      // forceLogout();
+      return false;
+    }
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+
+const userWallets:Record<any, any> = ref({});
+// get User Wallets
+async function getUserWallets() {
+  try {
+    const response = await Request.userWallets(sendmoneeTag);
+    userWallets.value = response.data.data;
+  } catch (err: any) {
+    if (err.status == 401) {
+      // forceLogout();
+      return false;
+    }
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+
+const Activities:any = ref([]);
+const loadAct = ref(true);
+// Get Recent Activities
+async function getRecentActivities() {
+  loadAct.value = true;
+  try {
+    const response = await Request.userRecentActivities(sendmoneeTag);
+    Activities.value = response.data.data;
+    loadAct.value = false;
+  } catch (err: any) {
+    if (err.status == 401) {
+      forceLogout();
+      return false;
+    }
+    notyf.error(err.message);
+    loadAct.value = false;
+    console.log(err);
+  }
+}
+
 const formdata = ref({
   fname: 'James',
   lname: 'Smith',
   gender: 'male',
   dob: '2/08/1998'
+});
+
+function formatDate(dateString: string): string {
+  if (dateString=='') return '';
+  const date = new Date(dateString);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+  const day = String(date.getDate()).padStart(2, '0');
+  // return date string
+  return `${month}/${day}/${year}`;
+}
+
+// Fetch data on mount
+onMounted(() => {
+  getUserData();
+  getUserWallets();
+  getRecentActivities();
 });
 </script>
 
@@ -33,8 +129,8 @@ const formdata = ref({
         </span>
       </div>
       <div class="my-auto ps-3">
-        <h4 class="fw-semibold mb-1">James Smith</h4>
-        <span class="text-muted">joined 2/24/2023</span>
+        <h4 class="fw-semibold mb-1">{{ `${userData?.firstName??''} ${userData?.lastName??''}` }}</h4>
+        <span class="text-muted">joined {{ formatDate(userData?.createdAt??'') }}</span>
       </div>
       <div class="ms-auto pt-3">
         <div class="dropdown d-inline">
@@ -132,26 +228,39 @@ const formdata = ref({
         <button class="btn btn-sm btn-primary" data-bs-target="#deleteUserModal" data-bs-toggle="modal">Delete user</button>
       </div>
     </header>
-    
+
+    <!-- User Wallets -->
     <section class="w-100 mb-4">
       <h6 class="fw-semibold">Wallet Balance</h6>
       <div class="row">
-        <div class="col-3">
+        <div class="col-3 pb-3">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">United states Dollar</small>
-            <h4 class="fw-semibold m-0">$2,420</h4>
+            <h4 class="fw-semibold m-0">${{ userWallets?.usdWallet?.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
           </div>
         </div>
-        <div class="col-3">
+        <div class="col-3 pb-3">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">Nigerian Naira</small>
-            <h4 class="fw-semibold m-0">₦1,210</h4>
+            <h4 class="fw-semibold m-0">₦{{ userWallets?.ngnWallet?.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
           </div>
         </div>
-        <div class="col-3">
+        <div class="col-3 pb-3">
           <div class="w-100 shadow-sm border round-12 p-3">
             <small class="text-muted d-block mb-1">British Pounds</small>
-            <h4 class="fw-semibold m-0">€1,210</h4>
+            <h4 class="fw-semibold m-0">£{{ userWallets?.bgpWallet?.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
+          </div>
+        </div>
+        <div class="col-3 pb-3">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">Canadian Dollar</small>
+            <h4 class="fw-semibold m-0">${{ userWallets?.cadWallet?.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
+          </div>
+        </div>
+        <div class="col-3 pb-3">
+          <div class="w-100 shadow-sm border round-12 p-3">
+            <small class="text-muted d-block mb-1">Euros</small>
+            <h4 class="fw-semibold m-0">€{{ userWallets?.eurWallet?.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
           </div>
         </div>
       </div>
@@ -161,15 +270,15 @@ const formdata = ref({
       <div class="col-4">
         <div class="w-100 mb-2">
           <small class="text-muted">Location</small>
-          <p><img src="/public/img/flags/GB.png" width="20" /> London, United Kingdom</p>
+          <p class="text-primary">{{ `${userData?.state??''}, ${userData?.country??''}` }}</p>
         </div>
         <div class="w-100 mb-2">
           <small class="text-muted d-block mb-1">Phone number</small>
-          <p class="text-primary">+447985709873</p>
+          <p class="text-primary">{{ userData?.phoneNumber??'...' }}</p>
         </div>
         <div class="w-100 mb-2">
           <small class="text-muted d-block mb-1">Email</small>
-          <p class="text-primary">jamessmith@sendmonee.com</p>
+          <p class="text-primary">{{ userData?.emailAddress??'...' }}</p>
         </div>
       </div>
       <div class="col-4">
@@ -179,7 +288,7 @@ const formdata = ref({
         </div>
         <div class="w-100 mb-2">
           <small class="text-muted d-block mb-1">Gender</small>
-          <p class="text-primary">Male</p>
+          <p class="text-primary">{{ userData?.gender??'...' }}</p>
         </div>
         <div class="w-100 mb-2">
           <small class="text-muted d-block mb-1">Status</small>
@@ -189,15 +298,15 @@ const formdata = ref({
       <div class="col-4">
         <div class="w-100 mb-2">
           <small class="text-muted d-block mb-1">City/Town</small>
-          <p class="text-primary">London</p>
+          <p class="text-primary">{{ userData?.city }}</p>
         </div>
         <div class="w-100 mb-2">
           <small class="text-muted d-block mb-1">Address</small>
-          <p class="text-primary">1 Essex</p>
+          <p class="text-primary">{{ userData?.address }}</p>
         </div>
         <div class="w-100 mb-2">
           <small class="text-muted d-block mb-1">Postcode/Zip code</small>
-          <p class="text-primary">29983774</p>
+          <p class="text-primary"><i>Not in data</i></p>
         </div>
       </div>
     </section>
@@ -219,6 +328,7 @@ const formdata = ref({
       </div>
     </section>
 
+    <!-- Recent Activities -->
     <section class="mb-4">
       <div class="w-100 d-flex border-bottom py-2 mb-3">
         <h6 class="my-auto fw-semibold">Recent activity</h6>
@@ -227,143 +337,27 @@ const formdata = ref({
           <button class="btn btn-sm btn-primary">View all</button>
         </div>
       </div>
-      <div class="row">
-        <div class="col-6">
+      <div class="w-100 py-5 text-center" v-if="loadAct==true">
+        <i class="spinner-border text-primary"></i>
+      </div>
+      <div class="row" v-else>
+        <div class="col-6" v-for="(item, idx) in Activities" :key="idx">
           <div class="w-100 activity-item px-5 d-flex">
             <div class="img">
-              <img src="/img/dashboard/avatar-1.png" alt="avatar" />
-              <span class="indicator"></span>
+              <img src="/img/dashboard/avatar-0.png" width="42" alt="avatar" />
+              <span class="indicator" v-if="item.logStatus=='Online'"></span>
             </div>
             <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
-            </div>
-          </div>
-          <div class="w-100 activity-item px-5 d-flex">
-            <div class="img"><img src="/img/dashboard/avatar-1.png" alt="avatar" /></div>
-            <div class="w-100 ps-2">
-              <span class="d-block">Drew Cano <small class="text-muted">3 hours ago</small></span>
-              <span>Logged in</span>
+              <span class="d-block">{{ `${item.first_name} ${item.last_name}` }} <small class="text-muted">{{ item.timeStamp }}</small></span>
+              <span class="d-block text-truncate">{{ item.logMessage }}</span>
             </div>
           </div>
         </div>
       </div>
     </section>
     
-    <section class="mb-4">
-      <div class="w-100 d-flex border-bottom py-2">
-        <h6 class="my-auto fw-semibold">Transactions</h6>
-        <div class="ms-auto">
-          <button class="btn btn-sm btn-default me-3">Download</button>
-          <button class="btn btn-sm btn-primary">View all</button>
-        </div>
-      </div>
-      <div class="row py-3">
-        <div class="col-4">
-          <div class="w-100 shadow round-12 p-3">
-            <small class="text-muted d-block mb-1">Total Balance</small>
-            <h4 class="fw-semibold m-0">$500</h4>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="w-100 shadow round-12 p-3">
-            <small class="text-muted d-block mb-1">Completed transaction</small>
-            <h4 class="fw-semibold m-0">3</h4>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="w-100 shadow round-12 p-3">
-            <small class="text-muted d-block mb-1">Failed transactions</small>
-            <h4 class="fw-semibold m-0">2</h4>
-          </div>
-        </div>
-      </div>
-      <div class="w-100 border rounded-3 p-3">
-        <table class="table small">
-          <thead>
-            <tr>
-              <th><input type="checkbox" style="scale:1.1"> <span class="ps-1 text-primary">Transaction ID</span></th>
-              <th>Date</th>
-              <th>Currency</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">TXN001</span></td>
-              <td>May 5, 4:20 PM</td>
-              <td>USD</td>
-              <td>3050.74</td>
-              <td><span class="bg-success-light text-success rounded px-1">Successful</span></td>
-              <td><a href="javascript:void(0)" class="text-warning">Manage</a></td>
-            </tr>
-            <tr>
-              <td><input type="checkbox" style="scale:1.1"> <span class="ps-1">TXN001</span></td>
-              <td>May 5, 4:20 PM</td>
-              <td>USD</td>
-              <td>3050.74</td>
-              <td><span class="bg-success-light text-success rounded px-1">Successful</span></td>
-              <td><a href="javascript:void(0)" class="text-warning">Manage</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="w-100 d-flex py-2 px-4">
-        <button class="btn btn-sm p-1 border px-2 me-auto">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M15.8346 10.0003H4.16797M4.16797 10.0003L10.0013 15.8337M4.16797 10.0003L10.0013 4.16699" stroke="#344054" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="ps-1">Previous</span>
-        </button>
-        <div class="mx-auto text-center">
-          <button class="btn btn-sm p-1 px-2 bg-light">1</button>
-          <button class="btn btn-sm p-1 px-2">2</button>
-          <button class="btn btn-sm p-1 px-2">3</button>
-          <button class="btn btn-sm p-1 px-2">...</button>
-          <button class="btn btn-sm p-1 px-2">8</button>
-          <button class="btn btn-sm p-1 px-2">9</button>
-          <button class="btn btn-sm p-1 px-2">10</button>
-        </div>
-        <button class="btn btn-sm p-1 border px-2 ms-auto">
-          <span class="pe-1">Next</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M4.16602 10.0003H15.8327M15.8327 10.0003L9.99935 4.16699M15.8327 10.0003L9.99935 15.8337" stroke="#344054" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
-    </section>
+    <!-- User Transactions -->
+    <userTransactions />
     
     <section class="mb-4">
       <div class="w-100 d-flex border-bottom py-2">

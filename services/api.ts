@@ -49,9 +49,72 @@ class Request {
       },
     });
   }
-  static recentActivities() {
+  static recentActivities(Filters: any) {
     const ACCESS_TOKEN = sessionStorage.getItem('access_token');
     return Axios.get('/api/v1/admin/recent_activities', {
+      params: Filters,
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+
+  // User Management
+  static userOverviewStat(Filters: any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get('/api/v1/admin/user/overview_stat', {
+      params: Filters,
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static allUsers(Filters: any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get('/api/v1/admin/user/get_all_users', {
+      params: Filters,
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static singleUser(sendmoneeTag: any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/single_user_details/${sendmoneeTag}`, {
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static userWallets(sendmoneeTag: any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/get_user_wallets/${sendmoneeTag}`, {
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static userRecentActivities(sendmoneeTag: any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/recent_activities/${sendmoneeTag}`, {
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static userTransactionStat(Filters:any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/transaction_stat`, {
+      params: Filters,
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static userTransactionHistory(Filters:any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/transaction_history`, {
+      params: Filters,
       headers: {
         Authorization: `Bearer ${ACCESS_TOKEN}`,
       },

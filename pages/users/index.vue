@@ -6,6 +6,16 @@ useHead({
   title: 'User Management - SendMonee',
 });
 
+// Import API
+import Request from '~/services/api';
+// Import Notyf
+import { Notyf } from 'notyf';
+const notyf = new Notyf();
+// Inport router
+import { useRouter } from 'vue-router';
+// Use the router instance
+const router = useRouter();
+
 import { defineComponent, h, reactive } from 'vue';
 import type { PropType } from 'vue';
 import { Bar } from 'vue-chartjs';
@@ -55,7 +65,6 @@ const chartData = reactive({
     }
   ]
 })
-
 const chartOptions = reactive({
   responsive: true,
   maintainAspectRatio: false,
@@ -77,7 +86,124 @@ const chartOptions = reactive({
       enabled: true
     }
   }
-})
+});
+
+// Force Logout
+function forceLogout() {
+  notyf.error('Session expired, please login');
+  sessionStorage.removeItem('access_token');
+  sessionStorage.removeItem('user_data');
+  router.push('/');
+}
+
+// Set active currency
+const activeCurrency = ref('₦');
+const overviewStat = ref({
+  total_active_users: '...',
+  total_users: '...',
+  total_newly_signup_users: '...'
+});
+const Filters:any = ref({
+  currency: ''
+});
+const filterOptions = [
+  {id:'₦', name:'NGN', icon:'NG.png'},
+  {id:'$' ,name:'USD', icon:'US.png'},
+  {id:'$' ,name:'CAD', icon:'CA.png'},
+  {id:'£', name:'GBP', icon:'GB.png'}
+];
+// Filter by currency/country
+function changeFilter(filter:any) {
+  const Filter = Filters.value;
+  Filter.currency = filter.name;
+  activeCurrency.value = filter.id;
+  // return console.log(Filters.value);
+  getOverview();
+  getAllUsers();
+}
+// Overview Stat
+async function getOverview() {
+  overviewStat.value = {
+    total_active_users: '...',
+    total_users: '...',
+    total_newly_signup_users: '...'
+  };
+  try {
+    const response = await Request.userOverviewStat(Filters.value);
+    overviewStat.value = response.data.data;
+  } catch (err: any) {
+    if (err.status == 401) {
+      forceLogout();
+      return false;
+    }
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+const loadUsers = ref(true);
+const Users:any = ref([]);
+const userFilters = ref({
+  logStatus: true,
+  search: ''
+});
+// Encapsulated Pagination Object
+const Pagination = ref({
+  page: 0,
+  size: 10,
+  totalCount: 0,
+  hasNext: false,
+});
+// Fetch All Users
+async function getAllUsers() {
+  loadUsers.value = true;
+  const Paginate = Pagination.value;
+  const sendFilter = { ...userFilters.value, ...Filters.value };
+  sendFilter.page = Paginate.page;
+  sendFilter.size = Paginate.size;
+  try {
+    const response = await Request.allUsers(sendFilter);
+    Users.value = response.data.data;
+    loadUsers.value = false;
+    // console.log(response)
+    Pagination.value.totalCount = response.data.total_count;
+    Pagination.value.page = response.data.current_page; // API uses 0-indexed pages
+    Pagination.value.hasNext = response.data.has_next;
+  } catch (err: any) {
+    loadUsers.value = false;
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+// Generate pagination range
+const paginationRange = computed(() => {
+  const totalPages = Math.ceil(Pagination.value.totalCount / Pagination.value.size);
+  const range = [];
+  for (let i = 1; i <= totalPages; i++) {
+    range.push(i);
+  }
+  return range;
+});
+// Navigation function
+const goToPage = (page: number) => {
+  // if (page == 0 || page > paginationRange.value.length) return;
+  Pagination.value.page = page;
+  getAllUsers();
+};
+
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
+// Fetch data on mount
+onMounted(() => {
+  getOverview();
+  getAllUsers();
+});
 </script>
 
 
@@ -85,31 +211,50 @@ const chartOptions = reactive({
   <div class="bg-white page-wrapper px-4 py-5 mt-3">
     <header class="w-100 d-flex mb-5">
       <h4 class="fw-semibold my-auto">User Management</h4>
-      <RouterLink to="/users/new" class="btn btn-sm btn-primary my-auto ms-auto">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M10.0013 12.9167H6.25131C5.08833 12.9167 4.50685 12.9167 4.03368 13.0602C2.96835 13.3834 2.13467 14.217 1.8115 15.2824C1.66797 15.7555 1.66797 16.337 1.66797 17.5M15.8346 17.5V12.5M13.3346 15H18.3346M12.0846 6.25C12.0846 8.32107 10.4057 10 8.33464 10C6.26357 10 4.58464 8.32107 4.58464 6.25C4.58464 4.17893 6.26357 2.5 8.33464 2.5C10.4057 2.5 12.0846 4.17893 12.0846 6.25Z" stroke="#EAEEF0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="ps-1">Add user</span>
-      </RouterLink>
+      <div class="ms-auto my-auto">
+        <div class="dropdown d-inline-block me-3">
+          <button class="btn bg-cyan btn-sm px-3" data-bs-toggle="dropdown" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 10H15M2.5 5H17.5M7.5 15H12.5" stroke="#016D77" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="ps-2 my-auto" v-if="Filters.currency">{{ Filters.currency }}</span>
+            <span class="ps-2 my-auto" v-else>Filters</span>
+          </button>
+          <ul class="dropdown-menu">
+            <li v-for="filter in filterOptions">
+              <a @click="changeFilter(filter)" class="dropdown-item d-flex" href="#">
+                <img :src="`/img/flags/${filter.icon}`" class="my-auto" width="18" alt="" />
+                <span class="ps-2 my-auto">{{filter.name}}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <RouterLink to="/users/new" class="btn btn-sm btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10.0013 12.9167H6.25131C5.08833 12.9167 4.50685 12.9167 4.03368 13.0602C2.96835 13.3834 2.13467 14.217 1.8115 15.2824C1.66797 15.7555 1.66797 16.337 1.66797 17.5M15.8346 17.5V12.5M13.3346 15H18.3346M12.0846 6.25C12.0846 8.32107 10.4057 10 8.33464 10C6.26357 10 4.58464 8.32107 4.58464 6.25C4.58464 4.17893 6.26357 2.5 8.33464 2.5C10.4057 2.5 12.0846 4.17893 12.0846 6.25Z" stroke="#EAEEF0" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="ps-1">Add user</span>
+        </RouterLink>
+      </div>
     </header>
 
     <section class="row mb-4">
       <div class="col-4">
         <div class="w-100 shadow-sm border round-12 p-3">
           <small class="text-muted d-block mb-1">Total Users</small>
-          <h4 class="fw-semibold m-0">2,420</h4>
+          <h4 class="fw-semibold m-0">{{ overviewStat.total_users.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
         </div>
       </div>
       <div class="col-4">
         <div class="w-100 shadow-sm border round-12 p-3">
           <small class="text-muted d-block mb-1">Active Users</small>
-          <h4 class="fw-semibold m-0">1,210</h4>
+          <h4 class="fw-semibold m-0">{{ overviewStat.total_active_users.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
         </div>
       </div>
       <div class="col-4">
         <div class="w-100 shadow-sm border round-12 p-3">
           <small class="text-muted d-block mb-1">New sign-ups</small>
-          <h4 class="fw-semibold m-0">316</h4>
+          <h4 class="fw-semibold m-0">{{ overviewStat.total_newly_signup_users.replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</h4>
         </div>
       </div>
     </section>
@@ -118,14 +263,14 @@ const chartOptions = reactive({
       <div class="col-8">
         <div class="w-100">
           <h6 class="mb-2 fw-semibold">Active Users</h6>
-          <small class="text-muted d-block w-50 pb-3 border-bottom mb-3">Active users per country in a month.</small>
+          <small class="text-muted d-block w-50 pb-3 border-bottom mb-2">Active users per country in a month.</small>
           <div class="py-3" style="height:250px;">
             <BarChart :chartData="chartData" :chartOptions="chartOptions" />
           </div>
         </div>
       </div>
       <div class="col-4">
-        <div class="w-100 mb-4">
+        <div class="w-100 mb-3">
           <h6 class="mb-2 fw-semibold">Locations</h6>
           <small class="text-muted d-block pb-3 border-bottom">User Demographics based on location</small>
         </div>
@@ -191,7 +336,7 @@ const chartOptions = reactive({
         </div>
         <div class="ms-auto">
           <button class="btn btn-sm btn-default me-3">Download</button>
-          <button class="btn btn-sm btn-primary">View all</button>
+          <!-- <button class="btn btn-sm btn-primary">View all</button> -->
         </div>
       </div>
       <div class="w-100">
@@ -200,12 +345,18 @@ const chartOptions = reactive({
             <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M17.5 17.5L14.5834 14.5833M16.6667 9.58333C16.6667 13.4954 13.4954 16.6667 9.58333 16.6667C5.67132 16.6667 2.5 13.4954 2.5 9.58333C2.5 5.67132 5.67132 2.5 9.58333 2.5C13.4954 2.5 16.6667 5.67132 16.6667 9.58333Z" stroke="#667085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <input type="search" class="form-control" placeholder="Search">
+            <input type="search"
+              v-model="userFilters.search"
+              @change="getAllUsers()"
+              @keyup="getAllUsers()"
+              class="form-control"
+              placeholder="Search users"
+            />
           </div>
           <div class="dropdown my-forms m-0 ms-auto">
             <button class="btn form-control bg-white border d-flex" type="button"
               data-bs-toggle="dropdown" aria-expanded="false"
-              style="min-width:200px;">
+              style="min-width:120px;">
               <span>All</span>
               <svg class="ms-auto my-auto" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M5 7.5L10 12.5L15 7.5" stroke="#667085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -229,59 +380,61 @@ const chartOptions = reactive({
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="text-center" v-if="loadUsers==true">
               <tr>
+                <td colspan="6" class="py-5">
+                  <i class="spinner-border text-primary"></i>
+                </td>
+              </tr>
+            </tbody>
+            <tbody v-else>
+              <tr v-for="(item, idx) in Users" :key="idx">
                 <td class="d-block">
                   <div class="w-100 d-flex">
                     <input type="checkbox" style="scale:1.1">
                     <div class="w-100 d-flex ps-2">
-                      <img src="/public/img/dashboard/avatar-1.png" class="my-auto" alt="user" />
+                      <img src="/public/img/dashboard/avatar-0.png" width="35" class="my-auto" alt="user" />
                       <div class="w-100 small ps-2">
-                        <span class="d-block">Olamilekan Daniel</span>
-                        <span class="text-muted">#001</span>
+                        <span class="d-block">{{ `${item.firstName} ${item.lastName}` }}</span>
+                        <span class="text-muted">#{{ item.id }}</span>
                       </div>
                     </div>
                   </div>
                 </td>
-                <td>olamilek@gmail.com</td>
-                <td>2024-01-01</td>
-                <td>Active</td>
-                <td>Nigeria</td>
-                <td><router-link to="/users/101" class="text-warning">View</router-link></td>
-              </tr>
-              <tr>
-                <td class="d-flex">
-                  <input type="checkbox" style="scale:1.1">
-                  <div class="w-100 d-flex ps-2">
-                    <img src="/public/img/dashboard/avatar-1.png" class="my-auto" alt="user" />
-                    <div class="w-100 small ps-2">
-                      <span class="d-block">Olamilekan Daniel</span>
-                      <span class="text-muted">#001</span>
-                    </div>
-                  </div>
+                <td>{{ item.emailAddress }}</td>
+                <td>{{ formatDate(item.createdAt) }}</td>
+                <td>
+                  <span v-if="item.logStatus=='Online'">Active</span>
+                  <span v-else>{{ item.logStatus }}</span>
                 </td>
-                <td>olamilek@gmail.com</td>
-                <td>2024-01-01</td>
-                <td>Active</td>
-                <td>Nigeria</td>
-                <td><router-link to="/users/101" class="text-warning">View</router-link></td>
+                <td>{{ item.country }}</td>
+                <td><router-link :to="`/users/${item.sendmoneeTag}`" class="text-warning">View</router-link></td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="w-100 table-pagination text-center">
-          <button class="btn btn-sm p-1">
+          <!-- Prev button -->
+          <button class="btn btn-sm p-1 mx-1 border-0"
+            :disabled="Pagination.page === 0"
+            @click="goToPage(Pagination.page - 1)">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M9.3871 6.2097L9.29289 6.29289L4.29289 11.2929C3.93241 11.6534 3.90468 12.2206 4.2097 12.6129L4.29289 12.7071L9.29289 17.7071C9.68342 18.0976 10.3166 18.0976 10.7071 17.7071C11.0676 17.3466 11.0953 16.7794 10.7903 16.3871L10.7071 16.2929L7.414 12.999L18 13C18.5523 13 19 12.5523 19 12C19 11.4477 18.5523 11 18 11L7.416 10.999L10.7071 7.70711C11.0676 7.34662 11.0953 6.77939 10.7903 6.3871L10.7071 6.29289C10.3466 5.93241 9.77939 5.90468 9.3871 6.2097Z" fill="#7E84A3"/>
             </svg>
           </button>
-          <button class="btn btn-sm p-1 px-2">1</button>
-          <button class="btn btn-sm p-1 btn-primary px-2">2</button>
-          <button class="btn btn-sm p-1 px-2">3</button>
-          <button class="btn btn-sm p-1 px-2">4</button>
-          <span class="btn btn-sm p-1 px-2">...</span>
-          <button class="btn btn-sm p-1 px-2">24</button>
-          <button class="btn btn-sm p-1">
+          <!-- Page numbers -->
+          <button class="btn btn-sm p-1 px-2 mx-1"
+            v-for="page in paginationRange"
+            :key="page"
+            :class="{ 'btn-primary': page === (Pagination.page +1) }"
+            :disabled="page === (Pagination.page +1)"
+            @click="goToPage(page - 1)">
+            {{ page }}
+          </button>
+          <!-- Next button -->
+          <button class="btn btn-sm p-1 mx-1 border-0"
+            :disabled="!Pagination.hasNext"
+            @click="goToPage(Pagination.page + 1)">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M13.6129 6.2097C13.2206 5.90468 12.6534 5.93241 12.2929 6.29289L12.2097 6.3871C11.9047 6.77939 11.9324 7.34662 12.2929 7.70711L15.5852 11H5C4.44772 11 4 11.4477 4 12C4 12.5523 4.44772 13 5 13H15.5852L12.2929 16.2929L12.2097 16.3871C11.9047 16.7794 11.9324 17.3466 12.2929 17.7071C12.6834 18.0976 13.3166 18.0976 13.7071 17.7071L18.7071 12.7071L18.7903 12.6129C19.0953 12.2206 19.0676 11.6534 18.7071 11.2929L13.7071 6.29289L13.6129 6.2097Z" fill="#7E84A3"/>
             </svg>

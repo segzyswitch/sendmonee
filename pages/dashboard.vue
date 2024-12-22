@@ -20,7 +20,7 @@ const router = useRouter();
 const activeCurrency = ref('₦');
 const overviewStat = ref({
   total_active_users: "...",
-  total_revenue: "0",
+  total_revenue: "...",
   total_transactions: "...",
   total_users: "...",
   total_pending_transactions: '...',
@@ -59,6 +59,14 @@ function forceLogout() {
 }
 
 async function getOverview() {
+  overviewStat.value = {
+    total_active_users: "...",
+    total_revenue: "...",
+    total_transactions: "...",
+    total_users: "...",
+    total_pending_transactions: '...',
+    total_newly_signup_users: "..."
+  };
   try {
     const response = await Request.overviewStat(Filters.value);
     overviewStat.value = response.data.data;
@@ -88,7 +96,7 @@ async function getWalletTransactions() {
 async function getRecentActivities() {
   loadAct.value = true;
   try {
-    const response = await Request.recentActivities();
+    const response = await Request.recentActivities(Filters.value);
     recentActivities.value = response.data.data;
     loadAct.value = false;
     // console.log(response)
@@ -120,10 +128,12 @@ function formatDate(input: string): string {
   return `${month} ${day}, ${displayHours}:${displayMinutes}${ampm}`;
 }
 
-// Default Methods
-getOverview();
-getWalletTransactions();
-getRecentActivities();
+// Fetch data on mount
+onMounted(() => {
+  getOverview();
+  getWalletTransactions();
+  getRecentActivities();
+});
 </script>
 
 

@@ -115,7 +115,7 @@ async function Logout() {
           <img src="/img/dashboard/avatar-1.png" width="40" class="my-auto" alt="avatar">
           <div class="text-light ps-2" style="width:calc(100% - 62px);">
             <span class="d-block m-9">{{`${userData.first_name} ${userData.last_name}`}}</span>
-            <small class="d-block text-truncate">isaac@sendmonee.com</small>
+            <small class="d-block text-truncate">{{userData.email_address}}</small>
           </div>
           <a href="#logoutModal" data-bs-toggle="modal" class="btn p-0">
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
