@@ -40,31 +40,6 @@ const BarChart = defineComponent({
   }
 })
 // Reactive chart data and options
-const chartData = reactive({
-  labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-  datasets: [
-    {
-      label: 'Canada',
-      backgroundColor: '#FFD700',
-      data: [200, 300, 250, 400, 350, 450, 420, 370, 330, 400, 390, 340]
-    },
-    {
-      label: 'Nigeria',
-      backgroundColor: '#006400',
-      data: [250, 200, 300, 280, 290, 310, 270, 320, 300, 310, 330, 280]
-    },
-    {
-      label: 'United States',
-      backgroundColor: '#87CEEB',
-      data: [150, 180, 160, 190, 170, 200, 180, 210, 200, 220, 210, 180]
-    },
-    {
-      label: 'United Kingdom',
-      backgroundColor: '#C0C0C0',
-      data: [100, 120, 110, 130, 120, 150, 140, 160, 150, 160, 170, 140]
-    }
-  ]
-})
 const chartOptions = reactive({
   responsive: true,
   maintainAspectRatio: false,
@@ -87,6 +62,83 @@ const chartOptions = reactive({
     }
   }
 });
+const loadChart = ref(true);
+const apiChart:any = ref({});
+const chartMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const chartData:any = reactive({
+  labels: chartMonths.map(month => month.slice(0, 3)), // ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  datasets: [
+    {
+      label: 'Canada',
+      backgroundColor: '#FFD700',
+      data: []
+    },
+    {
+      label: 'Nigeria',
+      backgroundColor: '#006400',
+      data: []
+    },
+    {
+      label: 'United States',
+      backgroundColor: '#87CEEB',
+      data: []
+    },
+    {
+      label: 'United Kingdom',
+      backgroundColor: '#C0C0C0',
+      data: []
+    }
+  ]
+});
+
+
+const demoRegions = [
+  {name:'Canada', icon:'CA.png'},
+  {name:'Nigeria', icon:'NG.png'},
+  {name:'United States', icon:'US.png'},
+  {name:'United Kingdom', icon:'GB.png'}
+];
+// return icon
+function getIcon(name:string) {
+  const option = demoRegions.find(option => option.name == name);
+  return option ? option.icon : null;
+}
+// Fetch All Demographics
+const loadDemo = ref(true);
+const Demographics:any = ref([]);
+async function getUserDemographics() {
+  loadDemo.value = true;
+  try {
+    const response = await Request.userDemographics();
+    Demographics.value = response.data.data;
+    // console.log(response.data);
+    loadDemo.value = false;
+  } catch (err: any) {
+    loadDemo.value = false;
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+// Fetch Monthly Demographics
+async function getUserDemographicsMonthly() {
+  loadChart.value = true;
+  try {
+    const response = await Request.userDemographicsMonthly();
+    apiChart.value = response.data.data;
+    // Update chartData with the new API data
+    chartData.datasets[0].data = chartMonths.map(month => apiChart.value[month] ? apiChart.value[month]['Canada'] : 0);
+    chartData.datasets[1].data = chartMonths.map(month => apiChart.value[month] ? apiChart.value[month]['Nigeria'] : 0);
+    chartData.datasets[2].data = chartMonths.map(month => apiChart.value[month] ? apiChart.value[month]['United States'] : 0);
+    chartData.datasets[3].data = chartMonths.map(month => apiChart.value[month] ? apiChart.value[month]['United Kingdom'] : 0);
+    // console.log(response.data);
+    loadChart.value = false;
+  } catch (err: any) {
+    loadChart.value = false;
+    notyf.error(err.message);
+    console.log(err);
+  }
+}
+
 
 // Force Logout
 function forceLogout() {
@@ -97,15 +149,13 @@ function forceLogout() {
 }
 
 // Set active currency
-const activeCurrency = ref('₦');
+// const activeCurrency = ref('₦');
 const overviewStat = ref({
   total_active_users: '...',
   total_users: '...',
   total_newly_signup_users: '...'
 });
-const Filters:any = ref({
-  currency: ''
-});
+const Filters:Record<any, any> = ref({});
 const filterOptions = [
   {id:'₦', name:'NGN', icon:'NG.png'},
   {id:'$' ,name:'USD', icon:'US.png'},
@@ -116,9 +166,23 @@ const filterOptions = [
 function changeFilter(filter:any) {
   const Filter = Filters.value;
   Filter.currency = filter.name;
-  activeCurrency.value = filter.id;
+  // activeCurrency.value = filter.id;
   // return console.log(Filters.value);
   getOverview();
+  getAllUsers();
+}
+// Filter by active status
+const activeStatus = ref('All');
+const Filter = Filters.value;
+function changeActiveStatus(filter:any) {
+  if (filter.id == null) {
+    delete Filter.logStatus;
+    getAllUsers();
+    return false;
+  }
+  Filter.logStatus = filter.id;
+  activeStatus.value = filter.name;
+  // return console.log(Filters.value);
   getAllUsers();
 }
 // Overview Stat
@@ -203,6 +267,8 @@ function formatDate(dateString: string): string {
 onMounted(() => {
   getOverview();
   getAllUsers();
+  getUserDemographics();
+  getUserDemographicsMonthly();
 });
 </script>
 
@@ -222,7 +288,7 @@ onMounted(() => {
           </button>
           <ul class="dropdown-menu">
             <li v-for="filter in filterOptions">
-              <a @click="changeFilter(filter)" class="dropdown-item d-flex" href="#">
+              <a @click="changeFilter(filter)" class="dropdown-item d-flex" href="javascript:void(0)">
                 <img :src="`/img/flags/${filter.icon}`" class="my-auto" width="18" alt="" />
                 <span class="ps-2 my-auto">{{filter.name}}</span>
               </a>
@@ -264,7 +330,10 @@ onMounted(() => {
         <div class="w-100">
           <h6 class="mb-2 fw-semibold">Active Users</h6>
           <small class="text-muted d-block w-50 pb-3 border-bottom mb-2">Active users per country in a month.</small>
-          <div class="py-3" style="height:250px;">
+          <div class="w-100 py-4 text-center" v-if="loadChart==true">
+            <i class="spinner-border text-primary"></i>
+          </div>
+          <div class="py-3" style="height:250px;" v-else>
             <BarChart :chartData="chartData" :chartOptions="chartOptions" />
           </div>
         </div>
@@ -275,52 +344,19 @@ onMounted(() => {
           <small class="text-muted d-block pb-3 border-bottom">User Demographics based on location</small>
         </div>
         <h3 class="fw-semibold">10.8k</h3>
-        <div class="w-100 locations">
-          <div class="w-100 d-flex">
-            <img src="/public/img/flags/US.png" class="my-auto" alt="US" />
+        <div class="w-100 text-center py-5" v-if="loadDemo==true">
+          <i class="spinner-border text-primary"></i>
+        </div>
+        <div class="w-100 locations" v-else>
+          <div class="w-100 d-flex" v-for="(item, idx) in Demographics" :key="idx">
+            <img :src="`/img/flags/${getIcon(item.country)}`" class="my-auto" alt="US" />
             <div class="w-100 ps-3">
-              <p class="mb-0">United States</p>
+              <p class="mb-0">{{ item.country }}</p>
               <div class="w-100 d-flex">
                 <div class="bg-light w-100 my-auto">
-                  <div class="p-1 rounded bg-primary w-50"></div>
+                  <div class="p-1 rounded bg-primary" :style="`width:${item.percentage}px;`"></div>
                 </div>
-                <span class="ps-2">50%</span>
-              </div>
-            </div>
-          </div>
-          <div class="w-100 d-flex">
-            <img src="/public/img/flags/NG.png" class="my-auto" alt="NG" />
-            <div class="w-100 ps-3">
-              <p class="mb-0">Nigeria</p>
-              <div class="w-100 d-flex">
-                <div class="bg-light w-100 my-auto">
-                  <div class="p-1 rounded bg-primary" style="width:30%;"></div>
-                </div>
-                <span class="ps-2">30%</span>
-              </div>
-            </div>
-          </div>
-          <div class="w-100 d-flex">
-            <img src="/public/img/flags/GB.png" class="my-auto" alt="GB" />
-            <div class="w-100 ps-3">
-              <p class="mb-0">United Kingdom</p>
-              <div class="w-100 d-flex">
-                <div class="bg-light w-100 my-auto">
-                  <div class="p-1 rounded bg-primary" style="width:20%;"></div>
-                </div>
-                <span class="ps-2">20%</span>
-              </div>
-            </div>
-          </div>
-          <div class="w-100 d-flex">
-            <img src="/public/img/flags/CA.png" class="my-auto" alt="CA" />
-            <div class="w-100 ps-3">
-              <p class="mb-0">Canada</p>
-              <div class="w-100 d-flex">
-                <div class="bg-light w-100 my-auto">
-                  <div class="p-1 rounded bg-primary" style="width:10%;"></div>
-                </div>
-                <span class="ps-2">10%</span>
+                <span class="ps-2">{{ item.percentage }}%</span>
               </div>
             </div>
           </div>
@@ -357,14 +393,15 @@ onMounted(() => {
             <button class="btn form-control bg-white border d-flex" type="button"
               data-bs-toggle="dropdown" aria-expanded="false"
               style="min-width:120px;">
-              <span>All</span>
+              <span class="pe-1">Status: {{ activeStatus }}</span>
               <svg class="ms-auto my-auto" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M5 7.5L10 12.5L15 7.5" stroke="#667085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
             <ul class="dropdown-menu w-100 shadow">
-              <li><a class="dropdown-item">Active</a></li>
-              <li><a class="dropdown-item">Offline</a></li>
+              <li><a class="dropdown-item" @click="changeActiveStatus({id:null,name:'All'})">All</a></li>
+              <li><a class="dropdown-item" @click="changeActiveStatus({id:true,name:'Active'})">Active</a></li>
+              <li><a class="dropdown-item" @click="changeActiveStatus({id:false,name:'Offline'})">Offline</a></li>
             </ul>
           </div>
         </div>

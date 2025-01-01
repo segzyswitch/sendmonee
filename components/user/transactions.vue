@@ -12,8 +12,24 @@ import Request from '~/services/api';
 import { Notyf } from 'notyf';
 const notyf = new Notyf();
 
+const activeCurrency = ref('₦');
+const filterOptions = [
+  {id:'₦', name:'NGN', icon:'NG.png'},
+  {id:'$' ,name:'USD', icon:'US.png'},
+  {id:'$' ,name:'CAD', icon:'CA.png'},
+  {id:'£', name:'GBP', icon:'GB.png'}
+];
+// Filter by currency/country
+function changeFilter(filter:any) {
+  const Filter = Filters.value;
+  Filter.currency = filter.name;
+  activeCurrency.value = filter.id;
+  // return console.log(Filters.value);
+  getOverview();
+  getUserTransactions();
+}
+
 const overviewStat:any = ref({});
-const activeCurrency:string = 'NGN';
 const Filters:any = ref({
   'sendmoneeTag': sendmoneeTag,
   'currency': 'NGN',
@@ -111,15 +127,32 @@ onMounted( () =>{
     <div class="w-100 d-flex border-bottom py-2">
       <h6 class="my-auto fw-semibold">Transactions</h6>
       <div class="ms-auto">
+        <div class="dropdown d-inline-block me-3">
+          <button class="btn bg-cyan btn-sm px-3" data-bs-toggle="dropdown" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 10H15M2.5 5H17.5M7.5 15H12.5" stroke="#016D77" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="ps-2 my-auto" v-if="Filters.currency">{{ Filters.currency }}</span>
+            <span class="ps-2 my-auto" v-else>Filters</span>
+          </button>
+          <ul class="dropdown-menu">
+            <li v-for="filter in filterOptions">
+              <a @click="changeFilter(filter)" class="dropdown-item d-flex" href="javascript:void(0)">
+                <img :src="`/img/flags/${filter.icon}`" class="my-auto" width="18" alt="" />
+                <span class="ps-2 my-auto">{{filter.name}}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
         <button class="btn btn-sm btn-default me-3">Download</button>
-        <button class="btn btn-sm btn-primary">View all</button>
+        <!-- <button class="btn btn-sm btn-primary">View all</button> -->
       </div>
     </div>
     <div class="row py-3">
       <div class="col-4">
         <div class="w-100 shadow round-12 p-3">
           <small class="text-muted d-block mb-1">Total Balance</small>
-          <h4 class="fw-semibold m-0">${{ overviewStat?.total_revenue??'...' }}</h4>
+          <h4 class="fw-semibold m-0">{{ `${activeCurrency}${overviewStat?.total_revenue??'...'}` }}</h4>
         </div>
       </div>
       <div class="col-4">

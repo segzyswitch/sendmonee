@@ -120,6 +120,39 @@ class Request {
       },
     });
   }
+  static userDemographics() {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/demographics`, {
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static userDemographicsMonthly() {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/demographics_monthly`, {
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static userWalletListing(Filters:any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.get(`/api/v1/admin/user/wallet_listing`, {
+      params: Filters,
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
+  static delistWallet(userId:any, listingId:any) {
+    const ACCESS_TOKEN = sessionStorage.getItem('access_token');
+    return Axios.patch(`/api/v1/admin/user/delist_wallet/${userId}/${listingId}`, {
+      headers: {
+        Authorization: `Bearer ${ACCESS_TOKEN}`,
+      },
+    });
+  }
 }
 
 export default Request;
