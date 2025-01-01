@@ -49,8 +49,7 @@ const chartOptions = reactive({
     },
     y: {
       stacked: true,
-      beginAtZero: true,
-      max: 1000
+      beginAtZero: true
     }
   },
   plugins: {
