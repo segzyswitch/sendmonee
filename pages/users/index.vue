@@ -63,7 +63,20 @@ const chartOptions = reactive({
 });
 const loadChart = ref(true);
 const apiChart:any = ref({});
-const chartMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const chartMonths = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December'
+];
 const chartData:any = reactive({
   labels: chartMonths.map(month => month.slice(0, 3)), // ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
   datasets: [
@@ -90,7 +103,7 @@ const chartData:any = reactive({
   ]
 });
 
-
+// regions
 const demoRegions = [
   {name:'Canada', icon:'CA.png'},
   {name:'Nigeria', icon:'NG.png'},
@@ -398,9 +411,9 @@ onMounted(() => {
               </svg>
             </button>
             <ul class="dropdown-menu w-100 shadow">
-              <li><a class="dropdown-item" @click="changeActiveStatus({id:null,name:'All'})">All</a></li>
-              <li><a class="dropdown-item" @click="changeActiveStatus({id:true,name:'Active'})">Active</a></li>
-              <li><a class="dropdown-item" @click="changeActiveStatus({id:false,name:'Offline'})">Offline</a></li>
+              <li><a href="javascript:void(0)" class="dropdown-item" @click="changeActiveStatus({id:null,name:'All'})">All</a></li>
+              <li><a href="javascript:void(0)" class="dropdown-item" @click="changeActiveStatus({id:true,name:'Active'})">Active</a></li>
+              <li><a href="javascript:void(0)" class="dropdown-item" @click="changeActiveStatus({id:false,name:'Offline'})">Offline</a></li>
             </ul>
           </div>
         </div>
